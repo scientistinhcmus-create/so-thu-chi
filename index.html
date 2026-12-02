@@ -6,7 +6,7 @@
 <title>Sổ thu chi giáo viên</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f6f5c">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -481,7 +481,7 @@ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
 function showLogin(msg){
- $('#app').innerHTML=`<div class="login"><div class="card login-card"><img src="icon.svg" alt="" width="84" height="84" style="border-radius:20px"><h1>Sổ thu chi giáo viên</h1>
+ $('#app').innerHTML=`<div class="login"><div class="card login-card"><img src="icon-192.png" alt="" width="84" height="84" style="border-radius:20px"><h1>Sổ thu chi giáo viên</h1>
   <p class="muted">Ghi thu chi, thu học phí kèm biên lai và mã QR, lập kế hoạch đầu tư. Dữ liệu lưu theo tài khoản Google, tự đồng bộ giữa laptop và điện thoại.</p>
   ${msg?`<div class="banner">${esc(msg)}</div>`:''}
   <button class="btn primary" id="loginBtn" style="width:100%;padding:12px">Đăng nhập bằng Google</button>
@@ -498,7 +498,7 @@ function showLogin(msg){
 function installModal(){
  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),inApp=/FBAN|FBAV|Zalo|Instagram|Line\//i.test(ua);
  if(installEvt&&!ios){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});return;}
- openModal('Cài app lên điện thoại',`<div style="text-align:center"><img src="icon.svg" alt="" width="72" height="72" style="border-radius:16px"></div>
+ openModal('Cài app lên điện thoại',`<div style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:16px"></div>
   ${inApp?'<div class="banner">Bạn đang mở trong Zalo/Facebook. Bấm <b>⋯</b> → <b>Mở bằng trình duyệt</b> (Safari trên iPhone, Chrome trên Android) rồi làm theo hướng dẫn.</div>':''}
   ${ios?'<p><b>iPhone / iPad (Safari):</b></p><ol><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li><li>Chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Thu chi xuất hiện trên màn hình chính.</li></ol>':'<p><b>Android (Chrome):</b></p><ol><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Bấm <b>Cài đặt</b>.</li></ol>'}
   <p class="small muted">App tự cập nhật khi có phiên bản mới, dùng được cả khi mất mạng và tự lưu lại khi có mạng. Chỉ cần đăng nhập một lần.</p>
