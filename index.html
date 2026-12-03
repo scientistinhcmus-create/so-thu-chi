@@ -888,8 +888,7 @@ function snowHTML(){let h='';for(let i=0;i<30;i++){const l=(i*37)%100,d=9+(i*13)
 function festHTML(){
  const now=new Date(),y=now.getFullYear(),today=new Date(y,now.getMonth(),now.getDate()),days=Math.round((new Date(y,11,25)-today)/864e5);
  const cd=now.getMonth()===11?(days>0?`Còn ${days} ngày nữa là Noel`:days===0?'Giáng sinh vui vẻ!':'Sắp sang năm mới rồi!'):'Chúc một mùa lễ hội ấm áp';
- const nm=user&&user.displayName?String(user.displayName).trim().split(/\s+/).pop():'';
- return `<div class="card fest mb"><div class="bg">${ART.sky()}</div><div class="vil">${ART.village()}</div><div class="orns">${ART.ornament('#ff6b6b',26)}${ART.ornament('#ffd34d',46)}${ART.ornament('#5bb6ff',16)}${ART.ornament('#5fd38a',36)}${ART.ornament('#ff9ad5',22)}</div><div class="txt"><h2><span class="wr">${ART.wreath()}</span>${esc(nm?'Chào '+nm+', mùa Noel ấm áp!':'Mùa Noel ấm áp!')}</h2><p>Mua quà cho người thương, nhưng nhớ giữ lại một phần để tiết kiệm nhé.</p><span class="countdown">${cd}</span></div><div class="chars">${ART.santa()}${ART.reindeer()}</div></div>`;
+ return `<div class="card fest mb"><div class="bg">${ART.sky()}</div><div class="vil">${ART.village()}</div><div class="orns">${ART.ornament('#ff6b6b',26)}${ART.ornament('#ffd34d',46)}${ART.ornament('#5bb6ff',16)}${ART.ornament('#5fd38a',36)}${ART.ornament('#ff9ad5',22)}</div><div class="txt"><h2><span class="wr">${ART.wreath()}</span>Chào bạn, mùa Noel ấm áp!</h2><p>Mua quà cho người thương, nhưng nhớ giữ lại một phần để tiết kiệm nhé.</p><span class="countdown">${cd}</span></div><div class="chars">${ART.santa()}${ART.reindeer()}</div></div>`;
 }
 
 /* ---------- Tổng quan ---------- */
