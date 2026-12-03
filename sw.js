@@ -1,6 +1,6 @@
 // Service worker của app Sổ thu chi giáo viên.
 // Trang luôn lấy bản mới nhất từ mạng, chỉ dùng bản lưu sẵn khi mất mạng.
-const CACHE='thuchi-app-v5';
+const CACHE='thuchi-app-v6';
 const SHELL = ['./', './index.html', './firebase-config.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', e => {
