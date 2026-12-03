@@ -3,40 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sổ thu chi giáo viên</title>
+<title>Sổ chi tiêu cá nhân</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1f6f5c">
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#d6463e">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Thu chi">
+<meta name="apple-mobile-web-app-title" content="Chi tiêu">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
 /* Layout idea: left rail navigation + working area of cards; bottom tab bar on phones. */
+/* Chủ đề Noel: kem ấm, đỏ quả mọng, xanh lá thông, nét vẽ hoạt hình. Bố cục: thanh bên + vùng làm việc dạng thẻ; điện thoại có thanh tab dưới. */
 :root{
-  --bg:#f4f7f4; --surface:#ffffff; --ink:#15211c; --muted:#5b6a63; --line:#dce5df;
-  --accent:#1f6f5c; --accent-soft:#e3f1ec; --on-accent:#ffffff;
-  --in:#257de0; --out:#f47230; --pos:#17803a; --neg:#c0392b; --warn-bg:#fff4d1; --warn-ink:#6b4e00;
-  --shadow:0 1px 2px rgba(20,40,30,.06),0 6px 18px rgba(20,40,30,.05);
+  --bg:#fbf4ea; --surface:#fffdf9; --ink:#3b2a26; --muted:#86716a; --line:#efe0d2;
+  --accent:#d6463e; --accent-soft:#fde9e5; --on-accent:#ffffff;
+  --pine:#2f8a55; --pine-soft:#e3f3e8; --gold:#f5b93a;
+  --in:#2f8a55; --out:#ef8a2c; --pos:#2f8a55; --neg:#c8323c; --warn-bg:#fff3d6; --warn-ink:#7a5500;
+  --shadow:0 2px 0 rgba(74,46,42,.06),0 10px 24px rgba(120,60,40,.07);
   --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --display:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;
+  --snow:#c9dcea;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0e1512; --surface:#16201b; --ink:#e8efe9; --muted:#9aaba2; --line:#27342d;
-    --accent:#4fb596; --accent-soft:#1b2d26; --on-accent:#0b1a14;
-    --in:#338ced; --out:#e76624; --pos:#4cc26a; --neg:#f07a6e; --warn-bg:#3a3318; --warn-ink:#f1d98a;
-    --shadow:none; color-scheme:dark;
+    --bg:#142320; --surface:#1b2e2a; --ink:#f4ebe1; --muted:#b2a596; --line:#2c423c;
+    --accent:#f06a5e; --accent-soft:#3a2523; --on-accent:#1c0f0d;
+    --pine:#5fcb8b; --pine-soft:#1f3a2f; --gold:#ffcc5c;
+    --in:#5fcb8b; --out:#f59a4a; --pos:#5fcb8b; --neg:#ff8379; --warn-bg:#3d3318; --warn-ink:#f5dc96;
+    --shadow:none; --snow:#e8f1f7; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e1512; --surface:#16201b; --ink:#e8efe9; --muted:#9aaba2; --line:#27342d;
-  --accent:#4fb596; --accent-soft:#1b2d26; --on-accent:#0b1a14;
-  --in:#338ced; --out:#e76624; --pos:#4cc26a; --neg:#f07a6e; --warn-bg:#3a3318; --warn-ink:#f1d98a;
-  --shadow:none; color-scheme:dark;
+  --bg:#142320; --surface:#1b2e2a; --ink:#f4ebe1; --muted:#b2a596; --line:#2c423c;
+  --accent:#f06a5e; --accent-soft:#3a2523; --on-accent:#1c0f0d;
+  --pine:#5fcb8b; --pine-soft:#1f3a2f; --gold:#ffcc5c;
+  --in:#5fcb8b; --out:#f59a4a; --pos:#5fcb8b; --neg:#ff8379; --warn-bg:#3d3318; --warn-ink:#f5dc96;
+  --shadow:none; --snow:#e8f1f7; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -213,6 +219,63 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 @media (max-width:480px){.g4{grid-template-columns:1fr 1fr}.tile .val{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* ----- Trang trí Noel ----- */
+h1,h2,.tile .val,.brand,.fest h2,.login-card h1{font-family:var(--display)}
+h1{font-size:1.75rem;font-weight:800;letter-spacing:0}
+h2{font-size:1.12rem;font-weight:700}
+.card{border-radius:20px}
+.btn{border-radius:999px}
+.btn.primary{box-shadow:0 3px 0 rgba(74,46,42,.18)}
+.tile.accent{background:var(--pine);border-color:var(--pine)}
+.tile{position:relative;overflow:hidden}
+.tile .deco{position:absolute;right:-10px;top:-10px;width:46px;opacity:.95;pointer-events:none}
+.tile.accent .lbl{padding-right:30px}
+.art{display:block;width:100%;height:auto;overflow:visible}
+.lights{display:block;position:relative;z-index:0;pointer-events:none;margin:-24px -28px 6px;width:calc(100% + 56px)}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}
+.b1{animation-delay:.5s}.b2{animation-delay:1s}.b3{animation-delay:1.5s}.b4{animation-delay:2s}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:var(--snow);opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),105vh,0)}}
+.app,.login>.card{position:relative;z-index:2}
+.brand .logo{width:42px;height:46px;background:none;border-radius:0}
+.brand .logo .art{width:42px}
+.brand{font-size:1.15rem;line-height:1.1}
+.rail-deco{display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 6px 4px}
+.rail-deco .art{width:56px}
+.rail-deco .art.cane{width:30px}
+.fest{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:linear-gradient(135deg,#2f8a55 0%,#1f6b43 100%);color:#fff;border:0;padding:16px 22px;overflow:hidden;position:relative}
+.fest h2{color:#fff;font-size:1.35rem}
+.fest p{margin:2px 0 0;opacity:.92}
+.fest .w{width:92px}
+.fest .g{display:flex;align-items:flex-end;gap:6px}
+.fest .g .art{width:64px}.fest .g .art.cane{width:34px}
+.fest::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.4px,transparent 1.6px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.fest>*{position:relative;z-index:1}
+.countdown{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.85rem}
+.empty .pic{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin-bottom:10px}
+.empty .pic .art{width:96px}.empty .pic .art.small{width:64px}
+.mh h2{display:flex;align-items:center;gap:8px}
+.mh h2 .art{width:34px;flex:none}
+.login{background:radial-gradient(120% 80% at 50% 0%,#fde9e5 0%,var(--bg) 60%)}
+.login-card{max-width:460px;padding:24px 24px 28px}
+.scene{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:end;gap:4px;width:100%;margin:-4px 0 4px}
+.scene .art{width:100%}
+.scene .side{display:flex;flex-direction:column;align-items:center}
+.scene .gifts{display:flex;gap:2px;justify-content:center;margin-top:-10px}
+.scene .gifts .art{width:46px}
+.login-card .wreath-top{width:74px;margin:0 auto -2px}
+.login-card h1{font-size:2rem;color:var(--accent)}
+.hello{font-family:var(--display);color:var(--pine);font-weight:700;font-size:1.05rem}
+@media (max-width:860px){
+  .lights{margin:-16px -16px 4px;width:calc(100% + 32px)}
+  .fest{grid-template-columns:minmax(0,1fr);padding:16px 18px 12px}
+  .fest .g{justify-content:flex-end;margin-top:-6px}
+  .fest .w{display:none}
+  .fest .g .art{width:44px}.fest .g .art.cane{width:24px}
+}
+@media (prefers-reduced-motion:reduce){.snow,.bulb{animation:none!important}.snow{display:none}}
 </style>
 </head>
 <body>
@@ -355,6 +418,101 @@ function vietQR(bin,acct,amount,msg){
 }
 if(typeof module!=='undefined')module.exports={QR,vietQR,crc16,asciiVN};
 
+/* ---------- Hình vẽ Noel (SVG hoạt hình, nét viền nâu ấm) ---------- */
+const ART=(function(){
+ const O='#4a2e2a';
+ // Mặt cười dễ thương: mắt, má hồng, miệng
+ const face=(cx,cy,s,mouth)=>`<g stroke="none"><ellipse cx="${cx-7*s}" cy="${cy}" rx="${2.6*s}" ry="${3.2*s}" fill="${O}"/><ellipse cx="${cx+7*s}" cy="${cy}" rx="${2.6*s}" ry="${3.2*s}" fill="${O}"/><circle cx="${cx-6.2*s}" cy="${cy-1.2*s}" r="${0.9*s}" fill="#fff"/><circle cx="${cx+7.8*s}" cy="${cy-1.2*s}" r="${0.9*s}" fill="#fff"/><ellipse cx="${cx-12*s}" cy="${cy+5*s}" rx="${3.4*s}" ry="${2.2*s}" fill="#ff8fa3" opacity=".75"/><ellipse cx="${cx+12*s}" cy="${cy+5*s}" rx="${3.4*s}" ry="${2.2*s}" fill="#ff8fa3" opacity=".75"/></g><path d="M${cx-4*s} ${cy+4*s} Q${cx} ${cy+(mouth||8)*s} ${cx+4*s} ${cy+4*s}" fill="none" stroke="${O}" stroke-width="${2.2*s}" stroke-linecap="round"/>`;
+ const star=(cx,cy,r,fill)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.48:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${p}Z" fill="${fill||'#ffd34d'}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;};
+ const ball=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" stroke="${O}" stroke-width="2.5"/><circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.3}" fill="#fff" opacity=".8"/>`;
+ const wrap=(vb,body,cls,label)=>`<svg class="art ${cls||''}" viewBox="${vb}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+
+ function tree(cls){
+  return wrap('0 0 120 160',`
+   <path d="M44 138h32l-4 18H48z" fill="#e0574f" stroke="${O}" stroke-width="3"/>
+   <rect x="40" y="132" width="40" height="9" rx="4" fill="#f27a6f" stroke="${O}" stroke-width="3"/>
+   <rect x="53" y="118" width="14" height="16" rx="3" fill="#b07040" stroke="${O}" stroke-width="3"/>
+   <path d="M60 66 L106 120 Q60 133 14 120 Z" fill="#4cb86e" stroke="${O}" stroke-width="3"/>
+   <path d="M60 42 L96 90 Q60 101 24 90 Z" fill="#43a964" stroke="${O}" stroke-width="3"/>
+   <path d="M60 20 L84 60 Q60 68 36 60 Z" fill="#3c9c5c" stroke="${O}" stroke-width="3"/>
+   <path d="M28 88 Q60 100 92 86" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="1 7"/>
+   <path d="M42 58 Q62 66 80 56" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="1 7"/>
+   ${ball(36,84,5.5,'#ff6b6b')}${ball(84,82,5.5,'#5bb6ff')}${ball(60,54,5,'#ffd34d')}${ball(26,116,6,'#ffd34d')}${ball(95,115,6,'#ff6b6b')}${ball(48,46,4.5,'#ff6b6b')}
+   ${face(60,104,1)}
+   ${star(60,16,13)}`,cls,'Cây thông Noel');
+ }
+ function wreath(cls){
+  let leaves='';
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=60+38*Math.cos(a),y=58+38*Math.sin(a),rot=a*180/Math.PI+90;
+   leaves+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2?'#3c9c5c':'#4cb86e'}" stroke="${O}" stroke-width="2.5"/>`;}
+  let berries='';[[30,34],[88,30],[96,70],[26,76],[60,18]].forEach(([x,y])=>{berries+=`<circle cx="${x}" cy="${y}" r="5" fill="#e8434b" stroke="${O}" stroke-width="2.2"/><circle cx="${x+6}" cy="${y+4}" r="4.5" fill="#e8434b" stroke="${O}" stroke-width="2.2"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.4" fill="#fff"/>`;});
+  return wrap('0 0 120 130',`${leaves}${berries}
+   <path d="M60 96 L44 124 L54 121 L58 130 L62 104" fill="#e0574f" stroke="${O}" stroke-width="2.5"/>
+   <path d="M60 96 L76 124 L66 121 L62 130 L58 104" fill="#d1453b" stroke="${O}" stroke-width="2.5"/>
+   <path d="M60 96 C44 80 30 92 40 102 C46 108 56 102 60 96Z" fill="#f27a6f" stroke="${O}" stroke-width="2.5"/>
+   <path d="M60 96 C76 80 90 92 80 102 C74 108 64 102 60 96Z" fill="#f27a6f" stroke="${O}" stroke-width="2.5"/>
+   <circle cx="60" cy="97" r="6" fill="#e0574f" stroke="${O}" stroke-width="2.5"/>`,cls,'Vòng nguyệt quế');
+ }
+ function ginger(cls){
+  const shape=(st,sw,fill)=>`<g fill="${fill}" stroke="${st}" stroke-width="${sw}">
+   <circle cx="50" cy="30" r="21"/>
+   <rect x="16" y="50" width="68" height="20" rx="10"/>
+   <rect x="28" y="46" width="44" height="46" rx="18"/>
+   <rect x="27" y="80" width="20" height="34" rx="10" transform="rotate(12 37 97)"/>
+   <rect x="53" y="80" width="20" height="34" rx="10" transform="rotate(-12 63 97)"/></g>`;
+  return wrap('0 0 100 122',`${shape(O,7,O)}${shape('none',0,'#d08a4e')}
+   <path d="M20 54 q3 4 0 8 q-3 4 0 8 M80 54 q-3 4 0 8 q3 4 0 8 M31 104 q5 2 10 0 M59 104 q5 2 10 0" fill="none" stroke="#fff" stroke-width="2.6"/>
+   ${face(50,28,1,9)}
+   <circle cx="50" cy="60" r="4" fill="#e8434b" stroke="${O}" stroke-width="2"/><circle cx="50" cy="74" r="4" fill="#4cb86e" stroke="${O}" stroke-width="2"/>
+   <path d="M38 50 L50 56 L62 50 L62 58 L50 54 L38 58Z" fill="#e8434b" stroke="${O}" stroke-width="2"/>`,cls,'Bánh gừng');
+ }
+ function snowman(cls){
+  const sh=(st,sw,fill)=>`<g fill="${fill}" stroke="${st}" stroke-width="${sw}"><circle cx="50" cy="88" r="30"/><circle cx="50" cy="44" r="22"/></g>`;
+  return wrap('0 0 100 122',`${sh(O,7,O)}${sh('none',0,'#ffffff')}
+   <path d="M30 34 Q50 26 70 34 L66 30 L64 8 Q50 4 36 8 L34 30Z" fill="#3d4a6b" stroke="${O}" stroke-width="3"/>
+   <rect x="28" y="28" width="44" height="8" rx="4" fill="#3d4a6b" stroke="${O}" stroke-width="3"/>
+   <rect x="35" y="20" width="30" height="6" fill="#e8434b"/>
+   ${face(50,44,0.9,8)}
+   <path d="M50 49 L64 52 L50 54Z" fill="#ff9a3c" stroke="${O}" stroke-width="2"/>
+   <path d="M30 62 Q50 72 70 62 L70 70 Q50 80 30 70Z" fill="#e8434b" stroke="${O}" stroke-width="3"/>
+   <path d="M60 70 L64 92 L54 90 L52 72" fill="#e8434b" stroke="${O}" stroke-width="3"/>
+   <circle cx="50" cy="84" r="3.2" fill="${O}"/><circle cx="50" cy="97" r="3.2" fill="${O}"/>
+   <path d="M22 80 L6 66 M10 70 L4 72 M10 70 L10 63 M78 80 L94 66 M90 70 L96 72 M90 70 L90 63" stroke="#8a5a36" stroke-width="3.4" fill="none"/>`,cls,'Người tuyết');
+ }
+ function cane(cls){
+  const d='M22 112 L22 34 Q22 12 42 12 Q62 12 62 32';
+  return wrap('0 0 80 120',`<path d="${d}" fill="none" stroke="${O}" stroke-width="18"/><path d="${d}" fill="none" stroke="#fff" stroke-width="12"/><path d="${d}" fill="none" stroke="#e8434b" stroke-width="12" stroke-linecap="butt" stroke-dasharray="7 8"/>
+   <path d="M18 40 Q34 32 44 44" fill="none" stroke="#3c9c5c" stroke-width="0"/>`,cls,'Kẹo gậy');
+ }
+ function gift(cls,c1,c2){
+  c1=c1||'#5bb6ff';c2=c2||'#ffd34d';
+  return wrap('0 0 100 100',`<rect x="14" y="44" width="72" height="50" rx="6" fill="${c1}" stroke="${O}" stroke-width="3"/>
+   <rect x="8" y="32" width="84" height="16" rx="5" fill="${c1}" stroke="${O}" stroke-width="3"/>
+   <rect x="43" y="32" width="14" height="62" fill="${c2}" stroke="${O}" stroke-width="3"/>
+   <path d="M50 32 C34 10 18 20 30 30 C36 34 46 33 50 32Z M50 32 C66 10 82 20 70 30 C64 34 54 33 50 32Z" fill="${c2}" stroke="${O}" stroke-width="3"/>
+   ${face(50,70,0.75,8)}`,cls,'Hộp quà');
+ }
+ function holly(cls){
+  return wrap('0 0 60 40',`<path d="M30 22 C20 8 8 14 4 8 C6 16 2 20 8 24 C4 28 10 32 14 30 C18 34 26 30 30 22Z" fill="#4cb86e" stroke="${O}" stroke-width="2.4"/>
+   <path d="M30 22 C40 8 52 14 56 8 C54 16 58 20 52 24 C56 28 50 32 46 30 C42 34 34 30 30 22Z" fill="#3c9c5c" stroke="${O}" stroke-width="2.4"/>
+   <circle cx="26" cy="24" r="5" fill="#e8434b" stroke="${O}" stroke-width="2"/><circle cx="34" cy="24" r="5" fill="#e8434b" stroke="${O}" stroke-width="2"/><circle cx="30" cy="17" r="5" fill="#e8434b" stroke="${O}" stroke-width="2"/>`,cls);
+ }
+ function lights(){
+  const cs=['#ff6b6b','#ffd34d','#5bb6ff','#5fd38a','#ff9ad5'];
+  let p='';for(let i=0;i<5;i++){const x=8+i*16;p+=`<g class="bulb b${i}"><rect x="${x-2.5}" y="${i%2?12:9}" width="5" height="4" rx="1" fill="#556"/><ellipse cx="${x}" cy="${(i%2?12:9)+11}" rx="4.5" ry="7" fill="${cs[i]}" stroke="${O}" stroke-width="1.6"/></g>`;}
+  return `<svg class="lights" aria-hidden="true" width="100%" height="34"><defs><pattern id="lightsPat" width="80" height="34" patternUnits="userSpaceOnUse"><path d="M0 9 Q20 16 40 9 Q60 16 80 9" fill="none" stroke="#3c6b4f" stroke-width="2"/>${p}</pattern></defs><rect width="100%" height="34" fill="url(#lightsPat)"/></svg>`;
+ }
+ function icon(maskable){
+  // Biểu tượng app: cây thông cười trên nền đỏ ấm
+  const bg=maskable?'<rect width="512" height="512" fill="#e0574f"/>':'<rect width="512" height="512" rx="112" fill="#e0574f"/>';
+  const s=maskable?2.3:2.9, tx=256-60*s, ty=maskable?256-84*s:256-86*s;
+  let snow='';[[70,90],[430,120],[110,400],[410,380],[60,250],[450,260]].forEach(([x,y])=>{snow+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity=".85"/>`;});
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg}${maskable?'':snow}<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">${tree('').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g></svg>`;
+ }
+ return {tree,wreath,ginger,snowman,cane,gift,holly,lights,icon};
+})();
+if(typeof module!=='undefined')module.exports=ART;
+
 (function(){
 'use strict';
 /* ---------- Danh mục ---------- */
@@ -481,8 +639,8 @@ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
 function showLogin(msg){
- $('#app').innerHTML=`<div class="login"><div class="card login-card"><img src="icon-192.png" alt="" width="84" height="84" style="border-radius:20px"><h1>Sổ thu chi giáo viên</h1>
-  <p class="muted">Ghi thu chi, thu học phí kèm biên lai và mã QR, lập kế hoạch đầu tư. Dữ liệu lưu theo tài khoản Google, tự đồng bộ giữa laptop và điện thoại.</p>
+ $('#app').innerHTML=`${snowHTML()}<div class="login"><div class="card login-card"><div class="wreath-top">${ART.wreath()}</div><h1>Sổ chi tiêu cá nhân</h1><div class="hello">Giáng sinh an lành, chi tiêu nhẹ nhàng!</div><div class="scene"><div class="side">${ART.ginger()}</div><div>${ART.tree()}<div class="gifts">${ART.gift("","#ff8fa3","#ffd34d")}${ART.gift("","#5bb6ff","#ffd34d")}</div></div><div class="side">${ART.snowman()}</div></div>
+  <p class="muted">Ghi thu chi, thu học phí kèm biên lai và mã QR, lập kế hoạch tiết kiệm, đầu tư. Dữ liệu lưu theo tài khoản Google, tự đồng bộ giữa laptop và điện thoại.</p>
   ${msg?`<div class="banner">${esc(msg)}</div>`:''}
   <button class="btn primary" id="loginBtn" style="width:100%;padding:12px">Đăng nhập bằng Google</button>
   ${isStandalone()?'':`<button class="link" data-act="install" style="margin-top:12px">Cài app lên điện thoại</button>`}</div></div><div id="modalRoot"></div>`;
@@ -498,9 +656,9 @@ function showLogin(msg){
 function installModal(){
  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),inApp=/FBAN|FBAV|Zalo|Instagram|Line\//i.test(ua);
  if(installEvt&&!ios){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;});return;}
- openModal('Cài app lên điện thoại',`<div style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:16px"></div>
+ openModal('Cài app lên điện thoại',`<div style="text-align:center"><img src="icon.svg" alt="" width="72" height="72" style="border-radius:16px"></div>
   ${inApp?'<div class="banner">Bạn đang mở trong Zalo/Facebook. Bấm <b>⋯</b> → <b>Mở bằng trình duyệt</b> (Safari trên iPhone, Chrome trên Android) rồi làm theo hướng dẫn.</div>':''}
-  ${ios?'<p><b>iPhone / iPad (Safari):</b></p><ol><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li><li>Chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Thu chi xuất hiện trên màn hình chính.</li></ol>':'<p><b>Android (Chrome):</b></p><ol><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Bấm <b>Cài đặt</b>.</li></ol>'}
+  ${ios?'<p><b>iPhone / iPad (Safari):</b></p><ol><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên) ở thanh dưới.</li><li>Chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Chi tiêu xuất hiện trên màn hình chính.</li></ol>':'<p><b>Android (Chrome):</b></p><ol><li>Bấm nút <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Cài đặt ứng dụng</b> hoặc <b>Thêm vào màn hình chính</b>.</li><li>Bấm <b>Cài đặt</b>.</li></ol>'}
   <p class="small muted">App tự cập nhật khi có phiên bản mới, dùng được cả khi mất mạng và tự lưu lại khi có mạng. Chỉ cần đăng nhập một lần.</p>
   <div class="mf"><button class="btn primary" data-act="close">Đã hiểu</button></div>`);
 }
@@ -586,25 +744,34 @@ function lineChart(pts){
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dự phóng giá trị đầu tư theo năm"><g class="grid">${g}</g>${s}</svg>`;
 }
 
+/* ---------- Trang trí Noel ---------- */
+function snowHTML(){let h='';for(let i=0;i<26;i++){const l=(i*37)%100,sz=3+(i*7)%6,d=9+(i*13)%10,dl=-((i*17)%14),dx=((i%5)-2)*15;h+=`<i style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px"></i>`;}return `<div class="snow" aria-hidden="true">${h}</div>`;}
+function festHTML(){
+ const now=new Date(),y=now.getFullYear(),today=new Date(y,now.getMonth(),now.getDate()),days=Math.round((new Date(y,11,25)-today)/864e5);
+ const cd=now.getMonth()===11?(days>0?`Còn ${days} ngày nữa là Noel`:days===0?'Giáng sinh vui vẻ!':'Sắp sang năm mới rồi!'):'Chúc một mùa lễ hội ấm áp';
+ const nm=user&&user.displayName?String(user.displayName).trim().split(/\s+/).pop():'';
+ return `<div class="card fest mb"><div class="w">${ART.wreath()}</div><div><h2>${esc(nm?'Chào '+nm+', mùa Noel ấm áp!':'Mùa Noel ấm áp!')}</h2><p>Mua quà cho người thương, nhưng nhớ giữ lại một phần để tiết kiệm nhé.</p><span class="countdown">${cd}</span></div><div class="g">${ART.ginger()}${ART.cane('cane')}${ART.gift('','#ff8fa3','#ffd34d')}</div></div>`;
+}
+
 /* ---------- Tổng quan ---------- */
 function vHome(){
  const st=monthStats(M),pv=monthStats(addMonths(M,-1)),fs=feeSummary(M);
- if(!S.tx.length&&!S.meta.students.length)return `<div class="card empty"><h2>Chào mừng bạn đến với sổ thu chi</h2><p>Ghi lại thu nhập và chi tiêu, thu học phí kèm biên lai gửi phụ huynh, rồi lên kế hoạch đầu tư từ số tiền còn lại.</p><div class="actions"><button class="btn primary" data-act="add-tx">${I.plus}Ghi khoản thu đầu tiên</button><button class="btn" data-act="nav" data-v="settings">Nhập thông tin biên lai</button><button class="btn" data-act="demo">Xem thử với dữ liệu mẫu</button></div></div>`;
+ if(!S.tx.length&&!S.meta.students.length)return festHTML()+`<div class="card empty"><div class="pic">${ART.snowman()}${ART.gift("small")}</div><h2>Chào mừng bạn đến với sổ chi tiêu</h2><p>Ghi lại thu nhập và chi tiêu, thu học phí kèm biên lai gửi phụ huynh, rồi lên kế hoạch đầu tư từ số tiền còn lại.</p><div class="actions"><button class="btn primary" data-act="add-tx">${I.plus}Ghi khoản thu đầu tiên</button><button class="btn" data-act="nav" data-v="settings">Nhập thông tin biên lai</button><button class="btn" data-act="demo">Xem thử với dữ liệu mẫu</button></div></div>`;
  const rate=st.inc>0?Math.round(st.kept/st.inc*100):0;
  const data=[];for(let k=5;k>=0;k--){const m=addMonths(M,-k),s=monthStats(m);data.push({label:'T'+Number(m.slice(5)),full:monthLabel(m),a:s.inc,b:s.spent});}
  const al=S.meta.settings.alloc;
  const row=(label,val,target,kind)=>{const p=st.inc>0?val/st.inc*100:0;const over=kind==='save'?p<target:p>target;
-  return `<div><div class="brow"><span>${label} <span class="muted small">mục tiêu ${target}%</span></span><span class="num"><b>${Math.round(p)}%</b> · ${short(val)}</span><div class="track"><div class="fill" style="width:${Math.min(100,p)}%;background:${over?'var(--out)':'var(--accent)'}"></div><span class="mark" style="left:calc(${target}% - 1px)"></span></div></div></div>`;};
+  return `<div><div class="brow"><span>${label} <span class="muted small">mục tiêu ${target}%</span></span><span class="num"><b>${Math.round(p)}%</b> · ${short(val)}</span><div class="track"><div class="fill" style="width:${Math.min(100,p)}%;background:${over?'var(--out)':'var(--pine)'}"></div><span class="mark" style="left:calc(${target}% - 1px)"></span></div></div></div>`;};
  const tgt=st.inc*al.save/100,moved=st.save,unmoved=Math.max(0,st.kept-moved);
  let advice='Chưa có khoản thu trong tháng này.';
  if(st.inc>0){advice=st.kept>=tgt?`Bạn đang giữ lại ${fmt(st.kept)}, đạt mục tiêu tiết kiệm.`+(unmoved>0?` Hãy chuyển ${fmt(unmoved)} vào quỹ đầu tư hoặc tiết kiệm để khoản này không bị tiêu mất.`:' Phần giữ lại đã được chuyển vào quỹ.'):`Còn thiếu ${fmt(tgt-st.kept)} để đạt mục tiêu tiết kiệm ${al.save}%. Thử giảm nhóm chi mong muốn.`;}
  const cats=Object.entries(st.cats).sort((a,b)=>b[1]-a[1]).filter(([c])=>(ALL[c]||{}).g!=='save').slice(0,6),cm=cats.length?cats[0][1]:1;
  const recent=S.tx.filter(t=>t.d.slice(0,7)===M).sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,6);
- return `
+ return festHTML()+`
  <div class="grid g4 mb">
   <div class="card tile"><div class="lbl">Tổng thu</div><div class="val num">${fmt(st.inc)}</div><div class="sub">${pctTxt(st.inc,pv.inc)||'&nbsp;'}</div></div>
   <div class="card tile"><div class="lbl">Chi tiêu</div><div class="val num">${fmt(st.spent)}</div><div class="sub">${pctTxt(st.spent,pv.spent)||'&nbsp;'}</div></div>
-  <div class="card tile accent"><div class="lbl">Còn lại để tiết kiệm, đầu tư</div><div class="val num">${fmt(st.kept)}</div><div class="sub">${st.inc>0?`Tỷ lệ giữ lại ${rate}%`:'&nbsp;'}</div></div>
+  <div class="card tile accent"><span class="deco">${ART.holly()}</span><div class="lbl">Còn lại để tiết kiệm, đầu tư</div><div class="val num">${fmt(st.kept)}</div><div class="sub">${st.inc>0?`Tỷ lệ giữ lại ${rate}%`:'&nbsp;'}</div></div>
   <div class="card tile"><div class="lbl">Học phí tháng này</div><div class="val num">${S.meta.students.length?fmt(fs.col):'—'}</div><div class="sub">${S.meta.students.length?`Dự kiến ${short(fs.exp)} · ${fs.paid}/${fs.n} HS đã đóng`:'Chưa thêm học sinh'}</div></div>
  </div>
  <div class="grid g2 mb">
@@ -641,7 +808,7 @@ function vTx(){
   <input type="search" id="f-q" placeholder="Tìm theo ghi chú, học sinh" value="${esc(F.q)}" aria-label="Tìm kiếm">
   <label class="check" style="padding:0"><input type="checkbox" id="f-all" ${F.all?'checked':''}>Mọi tháng</label></div>
  <div class="grid g3 mb"><div class="card tile"><div class="lbl">Thu</div><div class="val num pos">${fmt(inc)}</div></div><div class="card tile"><div class="lbl">Chi</div><div class="val num">${fmt(out)}</div></div><div class="card tile"><div class="lbl">Chênh lệch</div><div class="val num ${inc-out<0?'neg':''}">${inc-out<0?'−':''}${fmt(Math.abs(inc-out))}</div></div></div>
- <div class="card">${body||'<div class="empty"><h2>Không có giao dịch</h2><p>Thử đổi bộ lọc hoặc thêm khoản thu chi mới.</p></div>'}</div>`;
+ <div class="card">${body||'<div class="empty"><div class="pic">'+ART.ginger('small')+'</div><h2>Không có giao dịch</h2><p>Thử đổi bộ lọc hoặc thêm khoản thu chi mới.</p></div>'}</div>`;
 }
 function txModal(id){
  const t=id?S.tx.find(x=>x.id===id):null,type=t?t.t:'out';
@@ -659,7 +826,7 @@ function txModal(id){
 function vFees(){
  const fs=feeSummary(M),stu=S.meta.students;
  const head=`<div class="grid g4 mb"><div class="card tile"><div class="lbl">Dự kiến thu</div><div class="val num">${fmt(fs.exp)}</div><div class="sub">${fs.n} học sinh đang học</div></div><div class="card tile"><div class="lbl">Đã thu</div><div class="val num pos">${fmt(fs.col)}</div><div class="sub">${fs.paid}/${fs.n} đã đóng đủ</div></div><div class="card tile"><div class="lbl">Còn phải thu</div><div class="val num ${fs.owe>0?'neg':''}">${fmt(fs.owe)}</div><div class="sub">${fs.n-fs.paid} học sinh chưa đủ</div></div><div class="card tile"><div class="lbl">Biên lai đã xuất</div><div class="val num">${S.tx.filter(t=>t.inv&&t.inv.period===M).length}</div><div class="sub">trong ${monthLabel(M).toLowerCase()}</div></div></div>`;
- if(!stu.length)return head+`<div class="card empty"><h2>Chưa có học sinh</h2><p>Thêm học sinh với mức học phí để theo dõi ai đã đóng, ai còn thiếu và xuất biên lai.</p><div class="actions"><button class="btn primary" data-act="add-student">${I.plus}Thêm học sinh</button></div></div>`;
+ if(!stu.length)return head+`<div class="card empty"><div class="pic">${ART.snowman("small")}${ART.ginger("small")}</div><h2>Chưa có học sinh</h2><p>Thêm học sinh với mức học phí để theo dõi ai đã đóng, ai còn thiếu và xuất biên lai.</p><div class="actions"><button class="btn primary" data-act="add-student">${I.plus}Thêm học sinh</button></div></div>`;
  const rows=stu.slice().sort((a,b)=>(b.active!==false)-(a.active!==false)||a.name.localeCompare(b.name,'vi')).map(s=>{
   const f=feeInfo(s,M),act=s.active!==false;
   const pill=f.status==='paid'?'<span class="pill">Đã đóng</span>':f.status==='partial'?'<span class="pill warn">Đóng thiếu</span>':'<span class="pill bad">Chưa đóng</span>';
@@ -905,7 +1072,7 @@ function vSettings(){
 const NAV=[['home','Tổng quan','home'],['tx','Thu chi','list'],['fees','Học phí','users'],['plan','Đầu tư','trend'],['settings','Cài đặt','gear']];
 const TITLES={home:['Tổng quan','Thu nhập, chi tiêu và phần còn lại để đầu tư'],tx:['Thu chi','Mọi khoản thu và chi của bạn'],fees:['Học phí','Theo dõi học sinh đóng tiền và xuất biên lai'],plan:['Kế hoạch đầu tư','Từ số tiền còn lại đến mục tiêu dài hạn'],settings:['Cài đặt','Thông tin biên lai, tỷ lệ chia tiền, sao lưu']};
 function shell(){
- $('#app').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><span class="logo">₫</span><span>Sổ thu chi<small>dành cho giáo viên</small></span></div><nav class="nav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav><div class="grow"></div>${isStandalone()?'':'<button class="btn sm" data-act="install" style="margin:0 8px">Cài app lên điện thoại</button>'}<div class="who">${esc(user&&user.email||'')}</div><div class="sync syncbox" id="syncbox">${syncHTML()}</div></aside><main id="main"></main></div>
+ $('#app').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><span class="logo">${ART.tree()}</span><span>Sổ chi tiêu<small>cá nhân · mùa Noel</small></span></div><nav class="nav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav><div class="grow"></div><div class="rail-deco">${ART.ginger()}${ART.cane("cane")}${ART.gift("","#ff8fa3","#ffd34d")}</div>${isStandalone()?'':'<button class="btn sm" data-act="install" style="margin:0 8px">Cài app lên điện thoại</button>'}<div class="who">${esc(user&&user.email||'')}</div><div class="sync syncbox" id="syncbox">${syncHTML()}</div></aside><main id="main"></main></div>${snowHTML()}
  <nav class="bottomnav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav>
  <button class="fab" data-act="add-tx" aria-label="Ghi thu chi">${I.plus}</button><div id="tip" role="tooltip"></div><div id="modalRoot"></div>`;
 }
@@ -917,13 +1084,13 @@ function render(){
  const act=view==='tx'||view==='home'?`<button class="btn primary hide-m" data-act="add-tx">${I.plus}Ghi thu chi</button>`:view==='fees'?`<button class="btn" data-act="add-student">${I.plus}Thêm học sinh</button>`:'';
  const banner=S.meta.demo?`<div class="banner"><span>Bạn đang xem dữ liệu mẫu. Xóa đi để bắt đầu ghi số liệu thật.</span><button class="btn sm" data-act="reset">Xóa dữ liệu mẫu</button></div>`:'';
  const body=!loaded?'<div class="card empty"><h2>Đang tải dữ liệu…</h2><p>Lần đầu mở có thể mất vài giây.</p></div>':{home:vHome,tx:vTx,fees:vFees,plan:vPlan,settings:vSettings}[view]();
- $('#main').innerHTML=`<div class="mtop"><span class="syncbox" style="display:flex;gap:6px;align-items:center">${syncHTML()}</span>${isStandalone()?'':'<button class="link" style="padding:0" data-act="install">Cài app</button>'}</div>${banner}<div class="head"><div><h1>${t}</h1><div class="sub">${sub}</div></div><div class="actions">${showM?monthNav():''}${act}</div></div>${body}`;
+ $('#main').innerHTML=`${ART.lights()}<div class="mtop"><span class="syncbox" style="display:flex;gap:6px;align-items:center">${syncHTML()}</span>${isStandalone()?'':'<button class="link" style="padding:0" data-act="install">Cài app</button>'}</div>${banner}<div class="head"><div><h1>${t}</h1><div class="sub">${sub}</div></div><div class="actions">${showM?monthNav():''}${act}</div></div>${body}`;
 }
 
 /* ---------- Hộp thoại ---------- */
 function openModal(title,html,o){
  closeModal();const r=$('#modalRoot');
- r.innerHTML=`<div class="overlay" data-act="overlay"><div class="modal ${o&&o.wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h2>${esc(title)}</h2><button class="icon" data-act="close" aria-label="Đóng">${I.x}</button></div><div class="mb2">${html}</div></div></div>`;
+ r.innerHTML=`<div class="overlay" data-act="overlay"><div class="modal ${o&&o.wide?'wide':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h2>${ART.holly()}${esc(title)}</h2><button class="icon" data-act="close" aria-label="Đóng">${I.x}</button></div><div class="mb2">${html}</div></div></div>`;
  const f=r.querySelector('input:not([type=radio]):not([type=hidden]),select,textarea');if(f&&!(o&&o.wide))setTimeout(()=>f.focus(),30);
 }
 function closeModal(){const r=$('#modalRoot');if(r)r.innerHTML='';}
