@@ -415,6 +415,24 @@ main{position:relative}
   .legend2{width:100%}
   .album{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Chụp nhanh 2 bước: chụp to trước, ghi chú sau */
+.modal.capm{width:min(640px,100%)}
+.cap.step1 .det{display:none}
+.cap.step2 .s1only{display:none}
+.s1only{text-align:center}
+.cap.step2 .ph0 span{display:none}
+.cap .shot{aspect-ratio:3/4}
+.cap.step1 .shot{width:min(100%,calc((100dvh - 190px)*.75));margin:0 auto;border-radius:34px}
+.cap.step1 .shutter{width:84px;height:84px}
+.cap.step2 .shot{width:min(100%,240px);margin:0 auto}
+.cap.step2:not(:has(#capImg[src])) .shot{width:min(100%,180px)}
+@media (max-width:860px){
+  .overlay.capo{padding:0;place-items:stretch}
+  .overlay.capo .modal.capm{width:100%;max-height:none;min-height:100%;border-radius:0}
+  .cap.step1 .shot{width:min(100%,calc((100dvh - 150px)*.75))}
+  .overlay.capo .mb2{padding:6px 12px 16px}
+}
 </style>
 </head>
 <body>
@@ -1066,10 +1084,10 @@ function hydratePhotos(root){
 function savePhoto(id,img){PH[id]=img;if(!fdb||!user)return;photoCol().doc(id).set({img,at:Date.now()}).catch(()=>toast('Chưa lưu được ảnh, sẽ thử lại khi có mạng'));}
 function delPhoto(t){if(!t||!t.ph)return;delete PH[t.id];if(t.ph===true&&fdb&&user)photoCol().doc(t.id).delete().catch(()=>{});}
 function squareJPEG(src,w,h,mirror){
- const N=720,c=document.createElement('canvas');c.width=N;c.height=N;const x=c.getContext('2d');
- const m=Math.min(w,h),sx=(w-m)/2,sy=(h-m)/2;
- if(mirror){x.translate(N,0);x.scale(-1,1);}
- x.drawImage(src,sx,sy,m,m,0,0,N,N);
+ const OW=720,OH=960,c=document.createElement('canvas');c.width=OW;c.height=OH;const x=c.getContext('2d');
+ let cw=w,ch=h;if(w/h>.75)cw=h*.75;else ch=w/.75;const sx=(w-cw)/2,sy=(h-ch)/2;
+ if(mirror){x.translate(OW,0);x.scale(-1,1);}
+ x.drawImage(src,sx,sy,cw,ch,0,0,OW,OH);
  return c.toDataURL('image/jpeg',.74);
 }
 
@@ -1080,7 +1098,7 @@ async function startCam(){
  const v=$('#capVideo');if(!v||!CAP)return;stopCam();
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){capNoCam('Máy này không mở được camera trong trình duyệt. Bấm “Chọn ảnh” để chụp bằng ứng dụng camera.');return;}
  try{
-  const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAP.facing,width:{ideal:1280},height:{ideal:1280}},audio:false});
+  const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAP.facing,width:{ideal:1920},height:{ideal:1920}},audio:false});
   if(!CAP||!$('#capVideo')){st.getTracks().forEach(t=>t.stop());return;}
   CAP.stream=st;v.srcObject=st;v.classList.toggle('mir',CAP.facing==='user');await v.play().catch(()=>{});
   $('#shot').classList.add('live');
@@ -1094,33 +1112,39 @@ function capPaint(){
  const f=$('#capForm'),amt=parseMoney(f.elements.amt.value),ty=CAP.type;
  $('#capPill').innerHTML=`<span>${catEmo(CAP.cat)}</span><b>${ty==='in'?'+':'−'}${amt>0?fmt(amt):'0 ₫'}</b>`;
  $('#capPill').className='pill '+ty;
- $('#capCtl').hidden=!!CAP.photo;$('#capRe').hidden=!CAP.photo;
+ const s2=CAP.step===2;$('#capCtl').hidden=s2;$('#capRe').hidden=!s2;$('#capRe').innerHTML=I.cam+(CAP.photo?'Chụp lại':'Thêm ảnh');$('#capPill').hidden=!s2;
 }
 function chipsHTML(t,sel){
  return foldsOf(t).map(f=>`<div class="cg"><div class="cgh" style="--fc:${f.c}">${f.e} ${f.n}</div><div class="chips">${catsOf(t,f.id).map(c=>`<button type="button" class="chip${c.id===sel?' on':''}" data-act="cap-cat" data-id="${c.id}" style="--fc:${f.c}" aria-pressed="${c.id===sel}"><span>${c.e}</span>${c.n}</button>`).join('')}</div></div>`).join('');
 }
 function capModal(type){
  closeModal();const C={type:type||'out',cat:type==='in'?'luong':'anuong',photo:'',facing:'environment',stream:null};CAP=C;
- openModal('Chụp nhanh',`<form class="form cap" id="capForm" autocomplete="off">
+ openModal('Chụp nhanh',`<form class="form cap step1" id="capForm" autocomplete="off">
   <div class="shot" id="shot"><video id="capVideo" playsinline muted></video><img id="capImg" alt="Ảnh vừa chụp"><div class="ph0">${ART.gift('small')}<span>Chụp hóa đơn, món ăn, món quà…<br>hoặc bỏ qua ảnh, chỉ ghi số tiền</span></div><div class="pill out" id="capPill"></div>
    <div class="shotctl" id="capCtl"><label class="sbtn" title="Chọn ảnh có sẵn hoặc mở camera của máy">${I.img}<input type="file" accept="image/*" id="capFile" hidden></label><button type="button" class="shutter" data-act="cap-shoot" aria-label="Chụp"></button><button type="button" class="sbtn" data-act="cap-flip" aria-label="Đổi camera trước, sau">${I.flip}</button></div>
    <button type="button" class="btn sm retake" id="capRe" data-act="cap-retake" hidden>${I.cam}Chụp lại</button></div>
   <p class="small muted" id="capMsg" hidden></p>
-  <div class="seg" role="radiogroup" aria-label="Loại"><label><input type="radio" name="ctype" value="out" ${CAP.type==='out'?'checked':''}><span>− Khoản chi</span></label><label><input type="radio" name="ctype" value="in" ${CAP.type==='in'?'checked':''}><span>+ Khoản thu</span></label></div>
+  <div class="s1only"><button type="button" class="link" data-act="cap-skip">Không chụp, chỉ ghi số tiền →</button></div>
+  <div class="det"><div class="seg" role="radiogroup" aria-label="Loại"><label><input type="radio" name="ctype" value="out" ${CAP.type==='out'?'checked':''}><span>− Khoản chi</span></label><label><input type="radio" name="ctype" value="in" ${CAP.type==='in'?'checked':''}><span>+ Khoản thu</span></label></div>
   <label class="f">Số tiền${money('amt','','VD: 45k, 1,2tr')}</label>
   <div class="f"><span>Chọn mục</span><div class="cats" id="capCats">${chipsHTML(CAP.type,CAP.cat)}</div></div>
   <div class="two"><label class="f">Ghi chú<input type="text" name="note" maxlength="120" placeholder="VD: Bún bò với đồng nghiệp"></label><label class="f">Ngày<input type="date" name="d" value="${todayISO()}" required></label></div>
-  <div class="mf"><button type="button" class="btn" data-act="close">Hủy</button><button class="btn primary" type="submit">${I.cam}Lưu khoảnh khắc</button></div></form>`,{cap:true});
- CAP=C;capPaint();startCam();
+  <div class="mf"><button type="button" class="btn" data-act="close">Hủy</button><button class="btn primary" type="submit">${I.cam}Lưu khoảnh khắc</button></div></div></form>`,{cap:true});
+ CAP=C;C.step=1;capPaint();startCam();
+}
+function capStep(n){
+ const f=$('#capForm');if(!f||!CAP)return;CAP.step=n;f.classList.toggle('step1',n===1);f.classList.toggle('step2',n===2);
+ if(n===2){stopCam();$('#shot').classList.remove('live');capPaint();setTimeout(()=>{const a=f.elements.amt;if(a)a.focus();},60);}
+ else{CAP.photo='';capPaint();startCam();}
 }
 function capShoot(){
  const v=$('#capVideo');
  if(!CAP.stream||!v||!v.videoWidth){$('#capFile').click();return;}
  CAP.photo=squareJPEG(v,v.videoWidth,v.videoHeight,CAP.facing==='user');stopCam();$('#shot').classList.remove('live');
- $('#shot').classList.add('flash');setTimeout(()=>{const s2=$('#shot');if(s2)s2.classList.remove('flash');},350);capPaint();
+ $('#shot').classList.add('flash');setTimeout(()=>{const s2=$('#shot');if(s2)s2.classList.remove('flash');},350);capStep(2);
 }
 function capFromFile(file){
- const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{CAP.photo=squareJPEG(im,im.naturalWidth,im.naturalHeight,false);stopCam();$('#shot').classList.remove('live');capPaint();};im.onerror=()=>toast('Không đọc được ảnh này');im.src=r.result;};r.readAsDataURL(file);
+ const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{CAP.photo=squareJPEG(im,im.naturalWidth,im.naturalHeight,false);capStep(2);};im.onerror=()=>toast('Không đọc được ảnh này');im.src=r.result;};r.readAsDataURL(file);
 }
 
 /* ---------- Thống kê ---------- */
@@ -1486,7 +1510,7 @@ function render(){
 /* ---------- Hộp thoại ---------- */
 function openModal(title,html,o){
  closeModal();const r=$('#modalRoot');
- r.innerHTML=`<div class="overlay" data-act="overlay"><div class="modal ${o&&o.wide?'wide':''} ${o&&o.cap?'capm':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h2>${ART.holly()}${esc(title)}</h2><button class="icon" data-act="close" aria-label="Đóng">${I.x}</button></div><div class="mb2">${html}</div></div></div>`;
+ r.innerHTML=`<div class="overlay${o&&o.cap?' capo':''}" data-act="overlay"><div class="modal ${o&&o.wide?'wide':''} ${o&&o.cap?'capm':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h2>${ART.holly()}${esc(title)}</h2><button class="icon" data-act="close" aria-label="Đóng">${I.x}</button></div><div class="mb2">${html}</div></div></div>`;
  const f=r.querySelector('input:not([type=radio]):not([type=hidden]),select,textarea');if(f&&!(o&&o.wide))setTimeout(()=>f.focus(),30);
 }
 function closeModal(){stopCam();CAP=null;const r=$('#modalRoot');if(r)r.innerHTML='';}
@@ -1555,7 +1579,8 @@ document.addEventListener('click',e=>{
  if(a==='cap'){capModal();return;}
  if(a==='cap-shoot'){capShoot();return;}
  if(a==='cap-flip'){CAP.facing=CAP.facing==='user'?'environment':'user';startCam();return;}
- if(a==='cap-retake'){CAP.photo='';capPaint();startCam();return;}
+ if(a==='cap-retake'){capStep(1);return;}
+ if(a==='cap-skip'){CAP.photo='';capStep(2);return;}
  if(a==='cap-cat'){CAP.cat=id;document.querySelectorAll('#capCats .chip').forEach(c=>{const on=c.dataset.id===id;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});capPaint();return;}
  if(a==='go-cat'){F={all:false,type:'',cat:id,q:''};view='tx';render();window.scrollTo(0,0);return;}
  if(a==='go-fold'){const el2=$('#fold-'+id);if(el2){el2.scrollIntoView({behavior:'smooth',block:'center'});el2.classList.add('hl');setTimeout(()=>el2.classList.remove('hl'),1400);}return;}
