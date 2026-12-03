@@ -276,6 +276,59 @@ h2{font-size:1.12rem;font-weight:700}
   .fest .g .art{width:44px}.fest .g .art.cane{width:24px}
 }
 @media (prefers-reduced-motion:reduce){.snow,.bulb{animation:none!important}.snow{display:none}}
+/* ----- Không khí Noel thêm: trời đêm, làng tuyết, tuyết phủ thẻ ----- */
+:root{--hill1:#ffffff;--hill2:#e6eff6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hill1:#2a3d39;--hill2:#22332f}}
+:root[data-theme="dark"]{--hill1:#2a3d39;--hill2:#22332f}
+.card{position:relative}
+.card:not(.fest)::before{content:"";position:absolute;left:14px;right:14px;top:-3px;height:13px;pointer-events:none;z-index:1;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 13' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q0 0 4 0 L116 0 Q120 0 120 2 Q114 5 108 4 Q102 12 94 6 Q86 10 78 5 Q70 13 60 6 Q50 10 42 5 Q34 12 26 6 Q18 9 12 4 Q6 7 0 2Z' fill='%23ffffff' stroke='%23d8e5ef' stroke-width='1'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ground{position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:0;opacity:.95}
+.ground svg,.login-ground svg,.fest .bg svg,.fest .vil svg,.login-bg svg{width:100%;height:100%;display:block}
+.app{padding-bottom:0}
+main{position:relative}
+.snow i.f{background:none;color:var(--snow);border-radius:0}
+.snow i.f svg{width:100%;height:100%;display:block;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tile .deco.gift{width:40px;right:-4px;top:-4px}
+.tile .deco.stock{width:30px;right:6px;top:-6px}
+.tile .deco.bell{width:36px;right:2px;top:-2px}
+.tile .lbl{padding-right:30px}
+.fest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;min-height:190px;padding:22px 24px 58px;background:#1d3557;color:#fff;border:0;overflow:hidden}
+.fest::after{opacity:.18}
+.fest .bg{position:absolute;inset:0;z-index:0}
+.fest .vil{position:absolute;left:0;right:0;bottom:-2px;height:64px;z-index:0;--hill1:#ffffff;--hill2:#dbe8f2}
+.fest .orns{position:absolute;top:0;left:42%;display:flex;gap:30px;z-index:1}
+.fest .orns .art{width:22px}
+.fest .txt{position:relative;z-index:2;align-self:start;max-width:560px}
+.fest h2{display:flex;align-items:center;gap:10px}
+.fest h2 .wr{width:44px;flex:none}
+.fest .chars{position:relative;z-index:2;display:flex;align-items:flex-end;margin-bottom:-34px}
+.fest .chars .art{width:96px}
+.fest .chars .art:last-child{width:88px;margin-left:-6px}
+.login{position:relative;overflow:hidden;background:#1d3557}
+.login-bg{position:fixed;inset:0;z-index:0}
+.login-ground{position:fixed;left:0;right:0;bottom:0;height:170px;z-index:1;--hill1:#ffffff;--hill2:#dbe8f2}
+.login .snow{z-index:1}
+@media (max-width:860px){
+  .ground{bottom:calc(58px + env(safe-area-inset-bottom));height:110px}
+  .fest{grid-template-columns:minmax(0,1fr) auto;padding:18px 16px 52px;min-height:200px}
+  .fest .orns{left:52%;gap:18px}.fest .orns .art:nth-child(n+4){display:none}
+  .fest .chars .art{width:62px}.fest .chars .art:last-child{width:58px}
+  .fest .chars{margin-bottom:-40px}
+  .fest h2 .wr{width:34px}
+  .login-ground{height:120px}
+}
+.login-bg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220'%3E%3Ccircle cx='20' cy='30' r='1.4' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='90' cy='12' r='1' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='150' cy='60' r='1.6' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='230' cy='26' r='1.1' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='270' cy='110' r='1.3' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='60' cy='140' r='1' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='190' cy='170' r='1.5' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='120' cy='100' r='0.9' fill='%23fff7d1' opacity='.85'/%3E%3Ccircle cx='250' cy='190' r='1' fill='%23fff7d1' opacity='.85'/%3E%3Cpath d='M200 83 L201.6 88.4 L207 90 L201.6 91.6 L200 97 L198.4 91.6 L193 90 L198.4 88.4Z' fill='%23fff3b0'/%3E%3Cpath d='M40 73 L41.6 78.4 L47 80 L41.6 81.6 L40 87 L38.4 81.6 L33 80 L38.4 78.4Z' fill='%23fff3b0'/%3E%3Cpath d='M280 33 L281.6 38.4 L287 40 L281.6 41.6 L280 47 L278.4 41.6 L273 40 L278.4 38.4Z' fill='%23fff3b0'/%3E%3C/svg%3E") repeat,linear-gradient(180deg,#1d3557 0%,#2f5d7c 100%)}
+.login-bg .moon{position:absolute;right:9%;top:9%;width:84px;height:84px;border-radius:50%;background:#fff6d6;box-shadow:0 0 40px 10px rgba(255,246,214,.35)}
+.login-bg .moon::before,.login-bg .moon::after{content:"";position:absolute;border-radius:50%;background:#efe3b8}
+.login-bg .moon::before{width:16px;height:16px;left:22px;top:24px}.login-bg .moon::after{width:10px;height:10px;left:50px;top:50px}
+@media (max-width:860px){
+  .fest .orns{left:auto;right:14px;gap:12px}.fest .orns .art{width:18px}
+  .fest h2 .wr{display:none}
+  .fest h2{font-size:1.2rem}
+  .login-bg .moon{width:56px;height:56px;right:8%;top:5%}
+}
 </style>
 </head>
 <body>
@@ -509,7 +562,83 @@ const ART=(function(){
   let snow='';[[70,90],[430,120],[110,400],[410,380],[60,250],[450,260]].forEach(([x,y])=>{snow+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity=".85"/>`;});
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg}${maskable?'':snow}<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">${tree('').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g></svg>`;
  }
- return {tree,wreath,ginger,snowman,cane,gift,holly,lights,icon};
+
+ function santa(cls){
+  return wrap('0 0 110 136',`
+   <path d="M20 128 Q16 92 34 80 L76 80 Q94 92 90 128 Z" fill="#e0574f" stroke="${O}" stroke-width="3"/>
+   <rect x="22" y="104" width="66" height="10" rx="3" fill="#3b2a26"/>
+   <rect x="48" y="102" width="14" height="14" rx="2" fill="#ffd34d" stroke="${O}" stroke-width="2.5"/>
+   <path d="M20 128 Q55 136 90 128" fill="none" stroke="#fff" stroke-width="8"/>
+   <path d="M55 80 L55 128" stroke="#fff" stroke-width="7"/>
+   <circle cx="14" cy="100" r="9" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="96" cy="100" r="9" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+   <circle cx="55" cy="50" r="24" fill="#ffd9c2" stroke="${O}" stroke-width="3"/>
+   <path d="M30 54 Q28 74 40 82 Q48 92 55 88 Q62 92 70 82 Q82 74 80 54 Q72 66 55 64 Q38 66 30 54Z" fill="#fff" stroke="${O}" stroke-width="3"/>
+   <path d="M44 62 Q55 56 66 62 Q60 67 55 64 Q50 67 44 62Z" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+   <path d="M30 36 Q36 4 74 10 Q96 14 98 40" fill="#e0574f" stroke="${O}" stroke-width="3"/>
+   <circle cx="98" cy="42" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
+   <rect x="26" y="28" width="58" height="13" rx="6.5" fill="#fff" stroke="${O}" stroke-width="3"/>
+   <path d="M44 50 q3 -4 6 0 M60 50 q3 -4 6 0" fill="none" stroke="${O}" stroke-width="2.6"/>
+   <ellipse cx="40" cy="56" rx="4" ry="2.4" fill="#ff8fa3" opacity=".8"/><ellipse cx="70" cy="56" rx="4" ry="2.4" fill="#ff8fa3" opacity=".8"/>
+   <circle cx="55" cy="56" r="4" fill="#ff9e8f" stroke="${O}" stroke-width="2"/>`,cls,'Ông già Noel');
+ }
+ function reindeer(cls){
+  const ant=(d)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="9"/><path d="${d}" fill="none" stroke="#b07040" stroke-width="5"/>`;
+  return wrap('0 0 110 124',`
+   ${ant('M38 40 L28 14 M30 20 L18 16 M32 28 L22 30')}${ant('M72 40 L82 14 M80 20 L92 16 M78 28 L88 30')}
+   <ellipse cx="22" cy="50" rx="12" ry="7" transform="rotate(-25 22 50)" fill="#c98a4b" stroke="${O}" stroke-width="3"/>
+   <ellipse cx="88" cy="50" rx="12" ry="7" transform="rotate(25 88 50)" fill="#c98a4b" stroke="${O}" stroke-width="3"/>
+   <path d="M30 60 Q30 36 55 36 Q80 36 80 60 L78 92 Q76 116 55 116 Q34 116 32 92 Z" fill="#c98a4b" stroke="${O}" stroke-width="3"/>
+   <ellipse cx="55" cy="98" rx="20" ry="16" fill="#f1d2ad" stroke="${O}" stroke-width="3"/>
+   ${face(55,66,1,8)}
+   <circle cx="55" cy="90" r="9" fill="#e8434b" stroke="${O}" stroke-width="2.6"/><circle cx="52" cy="87" r="2.6" fill="#fff"/>
+   <path d="M48 106 Q55 111 62 106" fill="none" stroke="${O}" stroke-width="2.4"/>`,cls,'Tuần lộc');
+ }
+ function stocking(cls){
+  return wrap('0 0 80 110',`<path d="M22 26 L58 26 L58 70 Q58 96 34 100 Q12 102 10 86 Q10 74 24 72 L22 26Z" fill="#e0574f" stroke="${O}" stroke-width="3"/>
+   <path d="M24 72 Q14 74 12 84" fill="none" stroke="#fff" stroke-width="0"/>
+   <path d="M14 84 Q14 98 32 98" fill="none" stroke="#fff" stroke-width="6" opacity=".9"/>
+   <rect x="16" y="12" width="48" height="18" rx="7" fill="#fff" stroke="${O}" stroke-width="3"/>
+   <path d="M34 46 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#ffd34d" stroke="${O}" stroke-width="2"/>
+   <path d="M60 14 Q70 2 62 0" fill="none" stroke="${O}" stroke-width="2.4"/>`,cls,'Chiếc tất Noel');
+ }
+ function bell(cls){
+  return wrap('0 0 90 90',`<path d="M45 14 Q24 16 22 44 Q22 58 12 66 L78 66 Q68 58 68 44 Q66 16 45 14Z" fill="#ffd34d" stroke="${O}" stroke-width="3"/>
+   <rect x="10" y="64" width="70" height="8" rx="4" fill="#f5b93a" stroke="${O}" stroke-width="3"/>
+   <circle cx="45" cy="78" r="7" fill="#f5b93a" stroke="${O}" stroke-width="3"/>
+   <path d="M30 30 Q34 22 42 22" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
+   <path d="M45 14 C33 2 22 6 30 14 C34 17 41 16 45 14Z M45 14 C57 2 68 6 60 14 C56 17 49 16 45 14Z" fill="#e8434b" stroke="${O}" stroke-width="2.6"/>
+   <circle cx="45" cy="14" r="4" fill="#e8434b" stroke="${O}" stroke-width="2.4"/>
+   ${face(45,48,0.8,7)}`,cls,'Chuông Noel');
+ }
+ function ornament(c,len,cls){
+  len=len||40;const y=len;
+  return wrap(`0 0 40 ${y+44}`,`<path d="M20 0 L20 ${y}" stroke="${O}" stroke-width="1.6" opacity=".7"/>
+   <rect x="14" y="${y}" width="12" height="8" rx="2" fill="#f5b93a" stroke="${O}" stroke-width="2"/>
+   <circle cx="20" cy="${y+24}" r="16" fill="${c}" stroke="${O}" stroke-width="2.6"/>
+   <path d="M5 ${y+22} Q20 ${y+30} 35 ${y+22}" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
+   <circle cx="14" cy="${y+17}" r="4" fill="#fff" opacity=".7"/>`,'orn '+(cls||''));
+ }
+ function flake(cls){
+  let d='';for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a),p=(r)=>(20+r*c).toFixed(1)+' '+(20+r*s).toFixed(1);
+   d+=`M20 20 L${p(17)} `;const bx=20+10*c,by=20+10*s;[1,-1].forEach(k=>{const b=a+k*0.7;d+=`M${bx.toFixed(1)} ${by.toFixed(1)} L${(bx+6*Math.cos(b)).toFixed(1)} ${(by+6*Math.sin(b)).toFixed(1)} `;});}
+  return `<svg class="flake ${cls||''}" viewBox="0 0 40 40" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
+ }
+ function village(cls){
+  // Làng tuyết: đồi, cây thông phủ tuyết, nhà có cửa sổ sáng đèn
+  const pine=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-4" width="8" height="10" fill="#8a5a36"/><path d="M0 -60 L22 -22 L12 -22 L28 0 L-28 0 L-12 -22 L-22 -22Z" fill="${c}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 -60 L9 -44 Q0 -40 -9 -44Z M-16 -22 Q0 -16 16 -22 L12 -26 Q0 -22 -12 -26Z" fill="#fff"/></g>`;
+  const house=(x,y,s,w)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-36" width="60" height="36" fill="${w}" stroke="${O}" stroke-width="2.4"/><rect x="12" y="-66" width="10" height="20" fill="#8a5a36" stroke="${O}" stroke-width="2"/><path d="M-38 -34 L0 -62 L38 -34Z" fill="#fff" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-20" y="-26" width="12" height="12" rx="2" fill="#ffd86b" stroke="${O}" stroke-width="2"/><rect x="8" y="-26" width="12" height="12" rx="2" fill="#ffd86b" stroke="${O}" stroke-width="2"/><path d="M-6 0 L-6 -16 Q0 -22 6 -16 L6 0" fill="#7a4a2e" stroke="${O}" stroke-width="2"/><path d="M17 -70 q-6 -8 2 -14 q8 -6 2 -14" fill="none" stroke="#c9d6e2" stroke-width="4" opacity=".8"/></g>`;
+  return `<svg class="village ${cls||''}" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <path d="M0 110 Q150 70 320 100 T640 92 T960 96 T1200 84 L1200 170 L0 170Z" fill="var(--hill2,#e6eff6)"/>
+   ${pine(90,108,0.8,'#3c9c5c')}${pine(150,104,0.62,'#4cb86e')}${house(260,112,0.9,'#e0574f')}${pine(380,104,0.75,'#3c9c5c')}${pine(560,100,0.7,'#4cb86e')}${house(700,104,0.8,'#f5b93a')}${pine(820,106,0.85,'#3c9c5c')}${pine(880,102,0.6,'#4cb86e')}${house(1010,104,0.9,'#5bb6ff')}${pine(1130,96,0.78,'#3c9c5c')}
+   <path d="M0 138 Q200 112 420 132 T820 128 T1200 124 L1200 170 L0 170Z" fill="var(--hill1,#ffffff)" stroke="#d9e6f0" stroke-width="2"/>
+   ${pine(40,150,0.9,'#2f8a55')}${pine(470,148,1,'#2f8a55')}${pine(530,152,0.7,'#3c9c5c')}${pine(1180,148,1,'#2f8a55')}
+  </svg>`;
+ }
+ function sky(cls){
+  let st='';[[60,30,5],[140,70,3],[220,22,4],[330,54,3],[420,26,5],[520,70,3],[610,30,4],[700,60,3],[780,24,5],[860,66,3],[940,34,4],[1040,58,3],[1120,26,5]].forEach(([x,y,r])=>{st+=star(x,y,r*1.6,'#fff3b0').replace('stroke-width="3"','stroke-width="0"');});
+  return `<svg class="sky ${cls||''}" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset="1" stop-color="#2f5d7c"/></linearGradient></defs><rect width="1200" height="200" fill="url(#skyG)"/>${st}<circle cx="1040" cy="56" r="30" fill="#fff6d6"/><circle cx="1030" cy="48" r="6" fill="#efe3b8"/><circle cx="1050" cy="66" r="4" fill="#efe3b8"/></svg>`;
+ }
+ return {tree,wreath,ginger,snowman,cane,gift,holly,lights,icon,santa,reindeer,stocking,bell,ornament,flake,village,sky};
 })();
 if(typeof module!=='undefined')module.exports=ART;
 
@@ -609,26 +738,36 @@ function canon(o){
 }
 function startData(){
  if(unsub)unsub();
- unsub=dataCol().onSnapshot(snap=>{
+ clearTimeout(startData.t);
+ const col=dataCol();
+ const handle=(snap,viaGet)=>{
   let meta=null;const tx=[];const keys=new Set();
   snap.docs.forEach(d=>{keys.add(d.id);const x=d.data()||{};if(d.id==='meta')meta=x.meta;else if(d.id.startsWith('tx-'))(x.items||[]).forEach(t=>tx.push(t));});
+  const fromCache=!viaGet&&snap.metadata.fromCache;
   if(!loaded){
-   if(!meta&&snap.metadata.fromCache){setSync('err');const m=$('#main');if(m&&!navigator.onLine)m.querySelector('.empty p')&&(m.querySelector('.empty p').textContent='Lần đầu dùng trên máy này cần có mạng để tải dữ liệu.');return;}
+   // Bộ nhớ máy chưa có gì: chờ máy chủ xác nhận, không tạo dữ liệu rỗng khi chưa chắc
+   if(!meta&&fromCache){setSync(navigator.onLine?'loading':'err');const m=$('#main .empty p');if(m&&!navigator.onLine)m.textContent='Lần đầu dùng trên máy này cần có mạng để tải dữ liệu.';return;}
+   clearTimeout(startData.t);
    keys.forEach(k=>dbKeys.add(k));loaded=true;
    let unsaved=false;try{unsaved=localStorage.getItem(PEND())==='1';}catch(e){}
    const loc=lsLoad();
    if(unsaved&&loc&&loc.meta){S={meta:normMeta(loc.meta),tx:Array.isArray(loc.tx)?loc.tx:[]};touchAll();toast('Đã gửi nốt thay đổi lần trước chưa kịp lưu');}
-   else if(meta){S={meta:normMeta(meta),tx};lsSave();setSync(snap.metadata.fromCache?'err':'ok');}
+   else if(meta){S={meta:normMeta(meta),tx};lsSave();setSync(fromCache&&!navigator.onLine?'err':'ok');}
    else{S={meta:defMeta(),tx:[]};setSync('ok');}
    render();return;
   }
+  if(viaGet)return;
   keys.forEach(k=>dbKeys.add(k));
+  if(!fromCache&&!dirty.size&&!saving&&(syncState==='err'||syncState==='loading'))setSync('ok');
   if(snap.metadata.hasPendingWrites||dirty.size||saving||!meta)return;
-  if(!snap.metadata.fromCache&&syncState==='err')setSync('ok');
   const next={meta:normMeta(meta),tx};
   if(canon(next)===canon(S))return;
   S=next;lsSave();render();toast('Đã cập nhật dữ liệu từ thiết bị khác');
- },err=>{setSync('err');const m=$('#main');if(m&&!loaded)m.innerHTML=`<div class="card empty"><h2>Chưa mở được dữ liệu</h2><p>${esc(err&&err.message?err.message:String(err))}</p><div class="actions"><button class="btn primary" onclick="location.reload()">Thử lại</button></div></div>`;});
+ };
+ // includeMetadataChanges: báo cả khi máy chủ chỉ xác nhận lại dữ liệu (kể cả khi chưa có gì)
+ unsub=col.onSnapshot({includeMetadataChanges:true},s=>handle(s,false),err=>{setSync('err');const m=$('#main');if(m&&!loaded)m.innerHTML=`<div class="card empty"><h2>Chưa mở được dữ liệu</h2><p>${esc(err&&err.message?err.message:String(err))}</p><div class="actions"><button class="btn primary" onclick="location.reload()">Thử lại</button></div></div>`;});
+ // Dự phòng: sau 6 giây vẫn chưa tải xong thì hỏi thẳng máy chủ
+ startData.t=setTimeout(()=>{if(loaded||!user)return;col.get({source:'server'}).then(s=>handle(s,true)).catch(()=>setSync(navigator.onLine?'loading':'err'));},6000);
 }
 window.addEventListener('pagehide',()=>{if(pending&&!saving){clearTimeout(timer);flush();}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pending&&!saving){clearTimeout(timer);flush();}});
@@ -639,7 +778,7 @@ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
 function showLogin(msg){
- $('#app').innerHTML=`${snowHTML()}<div class="login"><div class="card login-card"><div class="wreath-top">${ART.wreath()}</div><h1>Sổ chi tiêu cá nhân</h1><div class="hello">Giáng sinh an lành, chi tiêu nhẹ nhàng!</div><div class="scene"><div class="side">${ART.ginger()}</div><div>${ART.tree()}<div class="gifts">${ART.gift("","#ff8fa3","#ffd34d")}${ART.gift("","#5bb6ff","#ffd34d")}</div></div><div class="side">${ART.snowman()}</div></div>
+ $('#app').innerHTML=`<div class="login"><div class="login-bg" aria-hidden="true"><div class="moon"></div></div>${snowHTML()}<div class="login-ground" aria-hidden="true">${ART.village()}</div><div class="card login-card"><div class="wreath-top">${ART.wreath()}</div><h1>Sổ chi tiêu cá nhân</h1><div class="hello">Giáng sinh an lành, chi tiêu nhẹ nhàng!</div><div class="scene"><div class="side">${ART.santa()}</div><div>${ART.tree()}<div class="gifts">${ART.gift("","#ff8fa3","#ffd34d")}${ART.gift("","#5bb6ff","#ffd34d")}</div></div><div class="side">${ART.reindeer()}</div></div>
   <p class="muted">Ghi thu chi, thu học phí kèm biên lai và mã QR, lập kế hoạch tiết kiệm, đầu tư. Dữ liệu lưu theo tài khoản Google, tự đồng bộ giữa laptop và điện thoại.</p>
   ${msg?`<div class="banner">${esc(msg)}</div>`:''}
   <button class="btn primary" id="loginBtn" style="width:100%;padding:12px">Đăng nhập bằng Google</button>
@@ -745,12 +884,12 @@ function lineChart(pts){
 }
 
 /* ---------- Trang trí Noel ---------- */
-function snowHTML(){let h='';for(let i=0;i<26;i++){const l=(i*37)%100,sz=3+(i*7)%6,d=9+(i*13)%10,dl=-((i*17)%14),dx=((i%5)-2)*15;h+=`<i style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px"></i>`;}return `<div class="snow" aria-hidden="true">${h}</div>`;}
+function snowHTML(){let h='';for(let i=0;i<30;i++){const l=(i*37)%100,d=9+(i*13)%10,dl=-((i*17)%14),dx=((i%5)-2)*15;if(i%3===0){const sz=10+(i*5)%9;h+=`<i class="f" style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d+4}s;animation-delay:${dl}s;--dx:${dx}px">${ART.flake()}</i>`;}else{const sz=3+(i*7)%5;h+=`<i style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px"></i>`;}}return `<div class="snow" aria-hidden="true">${h}</div>`;}
 function festHTML(){
  const now=new Date(),y=now.getFullYear(),today=new Date(y,now.getMonth(),now.getDate()),days=Math.round((new Date(y,11,25)-today)/864e5);
  const cd=now.getMonth()===11?(days>0?`Còn ${days} ngày nữa là Noel`:days===0?'Giáng sinh vui vẻ!':'Sắp sang năm mới rồi!'):'Chúc một mùa lễ hội ấm áp';
  const nm=user&&user.displayName?String(user.displayName).trim().split(/\s+/).pop():'';
- return `<div class="card fest mb"><div class="w">${ART.wreath()}</div><div><h2>${esc(nm?'Chào '+nm+', mùa Noel ấm áp!':'Mùa Noel ấm áp!')}</h2><p>Mua quà cho người thương, nhưng nhớ giữ lại một phần để tiết kiệm nhé.</p><span class="countdown">${cd}</span></div><div class="g">${ART.ginger()}${ART.cane('cane')}${ART.gift('','#ff8fa3','#ffd34d')}</div></div>`;
+ return `<div class="card fest mb"><div class="bg">${ART.sky()}</div><div class="vil">${ART.village()}</div><div class="orns">${ART.ornament('#ff6b6b',26)}${ART.ornament('#ffd34d',46)}${ART.ornament('#5bb6ff',16)}${ART.ornament('#5fd38a',36)}${ART.ornament('#ff9ad5',22)}</div><div class="txt"><h2><span class="wr">${ART.wreath()}</span>${esc(nm?'Chào '+nm+', mùa Noel ấm áp!':'Mùa Noel ấm áp!')}</h2><p>Mua quà cho người thương, nhưng nhớ giữ lại một phần để tiết kiệm nhé.</p><span class="countdown">${cd}</span></div><div class="chars">${ART.santa()}${ART.reindeer()}</div></div>`;
 }
 
 /* ---------- Tổng quan ---------- */
@@ -769,10 +908,10 @@ function vHome(){
  const recent=S.tx.filter(t=>t.d.slice(0,7)===M).sort((a,b)=>b.d.localeCompare(a.d)||b.id.localeCompare(a.id)).slice(0,6);
  return festHTML()+`
  <div class="grid g4 mb">
-  <div class="card tile"><div class="lbl">Tổng thu</div><div class="val num">${fmt(st.inc)}</div><div class="sub">${pctTxt(st.inc,pv.inc)||'&nbsp;'}</div></div>
-  <div class="card tile"><div class="lbl">Chi tiêu</div><div class="val num">${fmt(st.spent)}</div><div class="sub">${pctTxt(st.spent,pv.spent)||'&nbsp;'}</div></div>
+  <div class="card tile"><span class="deco gift">${ART.gift("","#ff8fa3","#ffd34d")}</span><div class="lbl">Tổng thu</div><div class="val num">${fmt(st.inc)}</div><div class="sub">${pctTxt(st.inc,pv.inc)||'&nbsp;'}</div></div>
+  <div class="card tile"><span class="deco stock">${ART.stocking()}</span><div class="lbl">Chi tiêu</div><div class="val num">${fmt(st.spent)}</div><div class="sub">${pctTxt(st.spent,pv.spent)||'&nbsp;'}</div></div>
   <div class="card tile accent"><span class="deco">${ART.holly()}</span><div class="lbl">Còn lại để tiết kiệm, đầu tư</div><div class="val num">${fmt(st.kept)}</div><div class="sub">${st.inc>0?`Tỷ lệ giữ lại ${rate}%`:'&nbsp;'}</div></div>
-  <div class="card tile"><div class="lbl">Học phí tháng này</div><div class="val num">${S.meta.students.length?fmt(fs.col):'—'}</div><div class="sub">${S.meta.students.length?`Dự kiến ${short(fs.exp)} · ${fs.paid}/${fs.n} HS đã đóng`:'Chưa thêm học sinh'}</div></div>
+  <div class="card tile"><span class="deco bell">${ART.bell()}</span><div class="lbl">Học phí tháng này</div><div class="val num">${S.meta.students.length?fmt(fs.col):'—'}</div><div class="sub">${S.meta.students.length?`Dự kiến ${short(fs.exp)} · ${fs.paid}/${fs.n} HS đã đóng`:'Chưa thêm học sinh'}</div></div>
  </div>
  <div class="grid g2 mb">
   <div class="card"><div class="ch"><h2>Thu và chi tiêu 6 tháng</h2></div><div class="legend"><span><i style="background:var(--in)"></i>Thu</span><span><i style="background:var(--out)"></i>Chi tiêu</span></div>${barChart(data)}</div>
@@ -1072,7 +1211,7 @@ function vSettings(){
 const NAV=[['home','Tổng quan','home'],['tx','Thu chi','list'],['fees','Học phí','users'],['plan','Đầu tư','trend'],['settings','Cài đặt','gear']];
 const TITLES={home:['Tổng quan','Thu nhập, chi tiêu và phần còn lại để đầu tư'],tx:['Thu chi','Mọi khoản thu và chi của bạn'],fees:['Học phí','Theo dõi học sinh đóng tiền và xuất biên lai'],plan:['Kế hoạch đầu tư','Từ số tiền còn lại đến mục tiêu dài hạn'],settings:['Cài đặt','Thông tin biên lai, tỷ lệ chia tiền, sao lưu']};
 function shell(){
- $('#app').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><span class="logo">${ART.tree()}</span><span>Sổ chi tiêu<small>cá nhân · mùa Noel</small></span></div><nav class="nav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav><div class="grow"></div><div class="rail-deco">${ART.ginger()}${ART.cane("cane")}${ART.gift("","#ff8fa3","#ffd34d")}</div>${isStandalone()?'':'<button class="btn sm" data-act="install" style="margin:0 8px">Cài app lên điện thoại</button>'}<div class="who">${esc(user&&user.email||'')}</div><div class="sync syncbox" id="syncbox">${syncHTML()}</div></aside><main id="main"></main></div>${snowHTML()}
+ $('#app').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><span class="logo">${ART.tree()}</span><span>Sổ chi tiêu<small>cá nhân · mùa Noel</small></span></div><nav class="nav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav><div class="grow"></div><div class="rail-deco">${ART.snowman()}${ART.ginger()}${ART.stocking()}</div>${isStandalone()?'':'<button class="btn sm" data-act="install" style="margin:0 8px">Cài app lên điện thoại</button>'}<div class="who">${esc(user&&user.email||'')}</div><div class="sync syncbox" id="syncbox">${syncHTML()}</div></aside><main id="main"></main></div>${snowHTML()}<div class="ground" aria-hidden="true">${ART.village()}</div>
  <nav class="bottomnav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav>
  <button class="fab" data-act="add-tx" aria-label="Ghi thu chi">${I.plus}</button><div id="tip" role="tooltip"></div><div id="modalRoot"></div>`;
 }
