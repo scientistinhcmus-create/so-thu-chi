@@ -150,6 +150,12 @@ input[type=text],input[type=date],input[type=month],input[type=number],input[typ
 textarea{resize:vertical;min-height:84px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
 .filters input,.filters select{width:auto;min-width:140px}
+.msug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.msug:empty{display:none}
+.msug .ms{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.msug .ms:hover{border-color:var(--accent)}
+.msug .ms.best{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.msug .ms.add{border-style:dashed;color:var(--muted)}
 .money{position:relative}
 .money input{padding-right:30px;text-align:right;font-variant-numeric:tabular-nums}
 .money .unit{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
@@ -1028,7 +1034,37 @@ function avgBase(){
 }
 
 /* ---------- Giao diện nhỏ ---------- */
-const money=(name,val,ph)=>`<div class="money"><input type="text" name="${name}" data-money inputmode="decimal" autocomplete="off" value="${val?fmtN(val):''}" placeholder="${ph||'0'}"><span class="unit">₫</span></div><div class="hint" data-hint="${name}"></div>`;
+const money=(name,val,ph)=>`<div class="money"><input type="text" name="${name}" data-money inputmode="decimal" autocomplete="off" value="${val?fmtN(val):''}" placeholder="${ph||'0'}"><span class="unit">₫</span></div><div class="msug" data-sug="${name}" aria-label="Gợi ý số tiền"></div><div class="hint" data-hint="${name}"></div>`;
+/* Gợi ý số tiền khi gõ: gõ 45 → 45.000 · 450.000 · 4.500.000 … */
+function moneyCtx(inp){
+ const f=inp.form;let ty='out',cat='';
+ if(f&&f.id==='capForm'&&CAP){ty=CAP.type;cat=CAP.cat;}
+ else if(f&&f.id==='txForm'){const r=f.querySelector('input[name=type]:checked');ty=r?r.value:'out';const c=f.querySelector('#catSel');cat=c?c.value:'';}
+ else if(f&&f.id==='feeForm')return [1e5,2e7];
+ const small=['anuong','dicho','anngoai','cafe','guixe','dilai','giaitri','khac_out'],big=['luong','thuong','nhao','tranno','dautu','tietkiem','dulich','baohiem'];
+ if(ty==='in')return big.includes(cat)?[1e6,2e8]:[3e4,5e7];
+ return small.includes(cat)?[5e3,2e6]:big.includes(cat)?[1e5,5e7]:[1e4,1e7];
+}
+function moneySug(inp){
+ const box=document.querySelector('[data-sug="'+inp.name+'"]');if(!box)return;
+ const raw=String(inp.value).trim(),digits=raw.replace(/[.\s]/g,'');
+ if(!/^\d{1,7}$/.test(digits)||+digits===0){box.innerHTML='';return;}
+ const n=+digits,c=[];
+ if(n<1000){for(const m of [1e3,1e4,1e5,1e6])if(n*m<=1e10)c.push(n*m);}
+ else{c.push(n);if(n*1000<=1e10)c.push(n*1000);}
+ const [lo,hi]=moneyCtx(inp),mid=Math.sqrt(lo*hi);
+ let best=c[0],bs=1e99;c.forEach(v=>{const d=Math.abs(Math.log(v/mid))+(v<lo||v>hi?5:0);if(d<bs){bs=d;best=v;}});
+ box.innerHTML=c.map(v=>`<button type="button" class="ms${v===best?' best':''}" data-msv="${v}" data-for="${inp.name}">${fmtN(v)} ₫</button>`).join('')+(n<1000?`<button type="button" class="ms add" data-ms0="${inp.name}" aria-label="Thêm ba số 0">+000</button>`:'');
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.msug button'))e.preventDefault();});
+document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.msug button');if(!b)return;
+ const box=b.closest('.msug'),inp=box.parentElement.querySelector('[data-money][name="'+box.dataset.sug+'"]')||document.querySelector('[data-money][name="'+box.dataset.sug+'"]');if(!inp)return;
+ if(b.dataset.ms0!==undefined){inp.value=String(inp.value).replace(/[.\s]/g,'')+'000';}else inp.value=fmtN(+b.dataset.msv);
+ inp.dispatchEvent(new Event('input',{bubbles:true}));
+ if(b.dataset.msv)box.innerHTML='';else moneySug(inp);
+ inp.focus();try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(_){}
+});
 function monthNav(){return `<div class="mnav"><button class="icon" data-act="m-prev" aria-label="Tháng trước">${I.l}</button><strong>${monthLabel(M)}</strong><button class="icon" data-act="m-next" aria-label="Tháng sau">${I.r}</button></div>${M!==curM()?'<button class="link" data-act="m-now">Về tháng này</button>':''}`;}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
 function pctTxt(a,b){if(!b)return '';const p=Math.round((a-b)/b*100);return (p>=0?'+':'')+p+'% so với tháng trước';}
@@ -1786,7 +1822,7 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{
  const t=e.target;
- if(t.matches('[data-money]')){const h=document.querySelector('[data-hint="'+t.name+'"]'),v=parseMoney(t.value);if(h)h.textContent=v>0&&/[a-zA-Zỷ]/.test(t.value)?'= '+fmt(v):(v>=1e6?numToWords(v).replace(' đồng',''):'');}
+ if(t.matches('[data-money]')){const h=document.querySelector('[data-hint="'+t.name+'"]'),v=parseMoney(t.value);if(h)h.textContent=v>0&&/[a-zA-Zỷ]/.test(t.value)?'= '+fmt(v):(v>=1e6?numToWords(v).replace(' đồng',''):'');if(e.isTrusted)moneySug(t);}
  const f=t.form;
  if(f&&f.id==='capForm'&&t.name==='amt')capPaint();
  if(f&&f.id==='feeForm'){if(t.name==='paid')f.dataset.touched='1';recalcFee();}
@@ -1794,7 +1830,7 @@ document.addEventListener('input',e=>{
  if(t.id==='f-q'){F.q=t.value;clearTimeout(t._d);t._d=setTimeout(()=>{render();const q=$('#f-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length);}},250);}
  if(f&&(f.id==='planA'||f.id==='planB')){readPlan(f,true);}
 });
-document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('[data-money]')){const v=parseMoney(t.value);t.value=v?fmtN(v):'';const h=document.querySelector('[data-hint="'+t.name+'"]');if(h)h.textContent='';}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.matches&&t.matches('[data-money]')){const v=parseMoney(t.value);t.value=v?fmtN(v):'';const h=document.querySelector('[data-hint="'+t.name+'"]');if(h)h.textContent='';const sb=document.querySelector('[data-sug="'+t.name+'"]');if(sb)setTimeout(()=>{if(document.activeElement!==t)sb.innerHTML='';},150);}});
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.name==='type'&&t.form&&t.form.id==='txForm'){$('#catSel').innerHTML=t.form.dataset[t.value];}
