@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sổ chi tiêu cá nhân</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#d6463e">
+<meta name="theme-color" content="#d9507a">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,33 +16,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
 /* Layout idea: left rail navigation + working area of cards; bottom tab bar on phones. */
-/* Chủ đề Noel: kem ấm, đỏ quả mọng, xanh lá thông, nét vẽ hoạt hình. Bố cục: thanh bên + vùng làm việc dạng thẻ; điện thoại có thanh tab dưới. */
+/* Chủ đề mèo con: kem ấm, hồng đào, xanh bạc hà, nét vẽ hoạt hình. Bố cục: thanh bên + vùng làm việc dạng thẻ; điện thoại có thanh tab dưới. */
 :root{
   --bg:#fbf4ea; --surface:#fffdf9; --ink:#3b2a26; --muted:#86716a; --line:#efe0d2;
-  --accent:#d6463e; --accent-soft:#fde9e5; --on-accent:#ffffff;
+  --accent:#d9507a; --accent-soft:#fde6ee; --on-accent:#ffffff;
   --pine:#2f8a55; --pine-soft:#e3f3e8; --gold:#f5b93a;
   --in:#2f8a55; --out:#ef8a2c; --pos:#2f8a55; --neg:#c8323c; --warn-bg:#fff3d6; --warn-ink:#7a5500;
   --shadow:0 2px 0 rgba(74,46,42,.06),0 10px 24px rgba(120,60,40,.07);
   --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --display:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;
-  --snow:#c9dcea;
+  --snow:#f6b6c8;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#142320; --surface:#1b2e2a; --ink:#f4ebe1; --muted:#b2a596; --line:#2c423c;
-    --accent:#f06a5e; --accent-soft:#3a2523; --on-accent:#1c0f0d;
+    --accent:#ff86a8; --accent-soft:#3a2430; --on-accent:#2a0f18;
     --pine:#5fcb8b; --pine-soft:#1f3a2f; --gold:#ffcc5c;
     --in:#5fcb8b; --out:#f59a4a; --pos:#5fcb8b; --neg:#ff8379; --warn-bg:#3d3318; --warn-ink:#f5dc96;
-    --shadow:none; --snow:#e8f1f7; color-scheme:dark;
+    --shadow:none; --snow:#8a5a6c; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#142320; --surface:#1b2e2a; --ink:#f4ebe1; --muted:#b2a596; --line:#2c423c;
-  --accent:#f06a5e; --accent-soft:#3a2523; --on-accent:#1c0f0d;
+  --accent:#ff86a8; --accent-soft:#3a2430; --on-accent:#2a0f18;
   --pine:#5fcb8b; --pine-soft:#1f3a2f; --gold:#ffcc5c;
   --in:#5fcb8b; --out:#f59a4a; --pos:#5fcb8b; --neg:#ff8379; --warn-bg:#3d3318; --warn-ink:#f5dc96;
-  --shadow:none; --snow:#e8f1f7; color-scheme:dark;
+  --shadow:none; --snow:#8a5a6c; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
@@ -433,6 +433,68 @@ main{position:relative}
   .cap.step1 .shot{width:min(100%,calc((100dvh - 150px)*.75))}
   .overlay.capo .mb2{padding:6px 12px 16px}
 }
+
+/* ===== Chủ đề mèo con ===== */
+:root{--hill1:#eaf8ea;--hill2:#d8f0dc}
+.fest{background:#ffe3ea;color:#4a2e2a;min-height:210px}
+.fest h2{color:#4a2e2a}
+.fest p{color:#6b4a44;opacity:1;margin:4px 0 0}
+.fest p .small{color:#8b6a63}
+.fest::after{display:none}
+.fest .vil{--hill1:#eaf8ea;--hill2:#d3efd9}
+.fest .chars{margin-bottom:-30px}
+.fest .chars .art:last-child{width:96px}
+.jar{display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-top:8px}
+.jar b.num{font-family:var(--display);font-size:1.7rem;color:#c23c66;line-height:1.1}
+.jar span{font-size:.88rem;color:#5e3f39}
+.jbar{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 2px rgba(74,46,42,.18);margin:14px 18px 0 0;max-width:440px}
+.jbar>div{height:100%;border-radius:999px;background:linear-gradient(90deg,#ffb35c,#ff7fa0);min-width:14px}
+.jbar .jcat{position:absolute;top:50%;width:38px;transform:translate(-50%,-62%);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-74%)}}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.badges span{background:#fff;border:2px solid #f5b93a;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;color:#7a5200}
+.login{background:#ffe9ee}
+.login-bg{background:none!important}
+.login-ground{--hill1:#eaf8ea;--hill2:#d3efd9}
+.login-card .wreath-top{width:84px}
+.hello{color:#c23c66}
+.rail-deco .art.sl{width:64px}
+.brand .logo,.brand .logo .art{width:46px}
+.card:not(.fest)::before{left:auto;right:26px;top:-12px;width:44px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 16'%3E%3Cpath d='M3 16 L7 2 L17 13 Z M41 16 L37 2 L27 13 Z' fill='%23fffdf9' stroke='%23e9d4c4' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M7 13 L8.4 6 L13 11 Z M37 13 L35.6 6 L31 11 Z' fill='%23ffb6c8'/%3E%3C/svg%3E") no-repeat center/contain;border:0}
+:root[data-theme="dark"] .card:not(.fest)::before{filter:brightness(.25) sepia(.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card:not(.fest)::before{filter:brightness(.25) sepia(.3)}}
+.snow i{opacity:.5}
+.snow i.f svg{animation:none}
+.tile.accent{background:#2f8a6a;border-color:#2f8a6a}
+.card.tile::before{display:none}
+.fest{padding-bottom:74px}
+@media (max-width:860px){.fest p .small{display:none}.fest{padding-bottom:64px}}
+/* Lớp ăn mừng */
+.fx{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(60,30,40,.42);animation:fxin .25s ease-out}
+.fx.out{animation:fxout .25s ease-in forwards}
+@keyframes fxin{from{opacity:0}}@keyframes fxout{to{opacity:0}}
+.fx .rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fx .rain i{position:absolute;top:-70px;display:block;animation:drop linear infinite}
+.fx .rain i svg{width:100%;height:auto;display:block}
+.fx .rain i.cf{border-radius:2px}
+@keyframes drop{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(calc(100vh + 120px)) rotate(calc(var(--r,0deg) + 300deg))}}
+.fxcard{position:relative;z-index:1;width:min(380px,100%);background:var(--surface);border-radius:28px;padding:18px 22px 22px;text-align:center;box-shadow:0 0 0 4px #ffd34d,0 20px 50px rgba(0,0,0,.3);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.fxcard h2{font-family:var(--display);font-size:1.7rem;color:var(--accent);margin:4px 0 0}
+.fxcard p{margin:8px 0 0}
+.fxcard .btn{margin-top:16px;padding:10px 22px}
+.fxcat{width:150px;margin:-70px auto 0}
+.fxcat.bounce{animation:hop .9s ease-in-out infinite}
+.fxcat.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-16px) scale(.97,1.03)}55%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.fxamt{font-family:var(--display);font-weight:800;font-size:2.2rem;color:#2f8a55;line-height:1.1;margin-top:4px}
+.fx.milestone .fxcard{box-shadow:0 0 0 4px #ff9fb5,0 20px 50px rgba(0,0,0,.3);overflow:visible}
+.rays{position:absolute;left:50%;top:10px;width:420px;height:420px;margin-left:-210px;margin-top:-170px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,211,77,.55) 0 10deg,rgba(255,211,77,0) 10deg 20deg);animation:spinr 12s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.medal{display:inline-grid;place-items:center;margin-top:4px;padding:6px 18px;border-radius:999px;background:linear-gradient(#ffe48a,#ffc93c);border:3px solid #4a2e2a;font-family:var(--display);font-weight:800;color:#7a4d00;font-size:1.1rem;animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{50%{transform:scale(1.07)}}
+@media (max-width:860px){.fxcat{width:120px;margin-top:-56px}.jar b.num{font-size:1.35rem}.fest .chars .art,.fest .chars .art:last-child{width:64px}.fest{padding-right:12px}}
+@media (prefers-reduced-motion:reduce){.fx,.fxcard,.fxcat,.medal,.rays,.jbar .jcat{animation:none!important}.fx .rain{display:none}}
 </style>
 </head>
 <body>
@@ -575,174 +637,164 @@ function vietQR(bin,acct,amount,msg){
 }
 if(typeof module!=='undefined')module.exports={QR,vietQR,crc16,asciiVN};
 
-/* ---------- Hình vẽ Noel (SVG hoạt hình, nét viền nâu ấm) ---------- */
+/* ---------- Hình vẽ mèo con (SVG hoạt hình, nét viền nâu ấm) ---------- */
 const ART=(function(){
  const O='#4a2e2a';
- // Mặt cười dễ thương: mắt, má hồng, miệng
- const face=(cx,cy,s,mouth)=>`<g stroke="none"><ellipse cx="${cx-7*s}" cy="${cy}" rx="${2.6*s}" ry="${3.2*s}" fill="${O}"/><ellipse cx="${cx+7*s}" cy="${cy}" rx="${2.6*s}" ry="${3.2*s}" fill="${O}"/><circle cx="${cx-6.2*s}" cy="${cy-1.2*s}" r="${0.9*s}" fill="#fff"/><circle cx="${cx+7.8*s}" cy="${cy-1.2*s}" r="${0.9*s}" fill="#fff"/><ellipse cx="${cx-12*s}" cy="${cy+5*s}" rx="${3.4*s}" ry="${2.2*s}" fill="#ff8fa3" opacity=".75"/><ellipse cx="${cx+12*s}" cy="${cy+5*s}" rx="${3.4*s}" ry="${2.2*s}" fill="#ff8fa3" opacity=".75"/></g><path d="M${cx-4*s} ${cy+4*s} Q${cx} ${cy+(mouth||8)*s} ${cx+4*s} ${cy+4*s}" fill="none" stroke="${O}" stroke-width="${2.2*s}" stroke-linecap="round"/>`;
- const star=(cx,cy,r,fill)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.48:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${p}Z" fill="${fill||'#ffd34d'}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;};
- const ball=(cx,cy,r,c)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" stroke="${O}" stroke-width="2.5"/><circle cx="${cx-r*.35}" cy="${cy-r*.35}" r="${r*.3}" fill="#fff" opacity=".8"/>`;
  const wrap=(vb,body,cls,label)=>`<svg class="art ${cls||''}" viewBox="${vb}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
-
- function tree(cls){
-  return wrap('0 0 120 160',`
-   <path d="M44 138h32l-4 18H48z" fill="#e0574f" stroke="${O}" stroke-width="3"/>
-   <rect x="40" y="132" width="40" height="9" rx="4" fill="#f27a6f" stroke="${O}" stroke-width="3"/>
-   <rect x="53" y="118" width="14" height="16" rx="3" fill="#b07040" stroke="${O}" stroke-width="3"/>
-   <path d="M60 66 L106 120 Q60 133 14 120 Z" fill="#4cb86e" stroke="${O}" stroke-width="3"/>
-   <path d="M60 42 L96 90 Q60 101 24 90 Z" fill="#43a964" stroke="${O}" stroke-width="3"/>
-   <path d="M60 20 L84 60 Q60 68 36 60 Z" fill="#3c9c5c" stroke="${O}" stroke-width="3"/>
-   <path d="M28 88 Q60 100 92 86" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="1 7"/>
-   <path d="M42 58 Q62 66 80 56" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="1 7"/>
-   ${ball(36,84,5.5,'#ff6b6b')}${ball(84,82,5.5,'#5bb6ff')}${ball(60,54,5,'#ffd34d')}${ball(26,116,6,'#ffd34d')}${ball(95,115,6,'#ff6b6b')}${ball(48,46,4.5,'#ff6b6b')}
-   ${face(60,104,1)}
-   ${star(60,16,13)}`,cls,'Cây thông Noel');
+ // Bộ lông: f = màu nền, d = màu vằn/đốm, w = màu bụng/mõm, p = kiểu (tabby, calico, tux, plain, siam)
+ const FUR={
+  cam:{f:'#ffb35c',d:'#e98a2e',w:'#fff4e2',p:'tabby'},
+  xam:{f:'#b9bfcc',d:'#8e95a6',w:'#f4f5f8',p:'tabby'},
+  tam:{f:'#fffaf2',d:'#f0a04b',d2:'#5b4a46',w:'#fffaf2',p:'calico'},
+  den:{f:'#4d4247',d:'#3a3135',w:'#fffaf4',p:'tux'},
+  trang:{f:'#fffaf4',d:'#f2e3d5',w:'#fffaf4',p:'plain'},
+  xiem:{f:'#f6e6cf',d:'#8a6a58',w:'#fff8ee',p:'siam'},
+  hong:{f:'#ffc7d6',d:'#f59ab3',w:'#fff2f6',p:'plain'}
+ };
+ const sparkle=(x,y,r,c)=>`<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="${c||'#ffd34d'}"/>`;
+ const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 4 C-6 -4 -14 2 -8 9 L0 16 L8 9 C14 2 6 -4 0 4Z" fill="${c||'#ff7fa0'}" stroke="${O}" stroke-width="${2/s}"/>`;
+ // Đầu mèo: tâm (cx,cy), bán kính rx; mood: 'happy' | 'wink' | 'sleep' | 'wow'
+ function head(cx,cy,r,fu,mood,o){
+  o=o||{};const ry=r*.86,ex=r*.42,ey=cy+r*.06;
+  const earL=`M${cx-r*.9} ${cy-r*.25} L${cx-r*.78} ${cy-r*1.12} L${cx-r*.22} ${cy-r*.78}Z`;
+  const earR=`M${cx+r*.9} ${cy-r*.25} L${cx+r*.78} ${cy-r*1.12} L${cx+r*.22} ${cy-r*.78}Z`;
+  const inL=`M${cx-r*.74} ${cy-r*.42} L${cx-r*.7} ${cy-r*.9} L${cx-r*.38} ${cy-r*.72}Z`;
+  const inR=`M${cx+r*.74} ${cy-r*.42} L${cx+r*.7} ${cy-r*.9} L${cx+r*.38} ${cy-r*.72}Z`;
+  const earC=fu.p==='siam'?fu.d:(fu.p==='calico'?fu.d2:fu.f);
+  let g=`<path d="${earL}" fill="${fu.p==='calico'?fu.d:earC}" stroke="${O}" stroke-width="3"/><path d="${earR}" fill="${earC}" stroke="${O}" stroke-width="3"/><path d="${inL}" fill="#ff9fb5"/><path d="${inR}" fill="#ff9fb5"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${ry}" fill="${fu.f}" stroke="${O}" stroke-width="3"/>`;
+  const clip='h'+Math.round(cx*7+cy*3+r);
+  g+=`<clipPath id="${clip}"><ellipse cx="${cx}" cy="${cy}" rx="${r-1.5}" ry="${ry-1.5}"/></clipPath><g clip-path="url(#${clip})">`;
+  if(fu.p==='tabby')g+=`<path d="M${cx} ${cy-ry} L${cx} ${cy-ry*.62} M${cx-r*.22} ${cy-ry*.98} L${cx-r*.16} ${cy-ry*.66} M${cx+r*.22} ${cy-ry*.98} L${cx+r*.16} ${cy-ry*.66} M${cx-r} ${cy-ry*.1} L${cx-r*.72} ${cy-ry*.06} M${cx+r} ${cy-ry*.1} L${cx+r*.72} ${cy-ry*.06}" stroke="${fu.d}" stroke-width="${r*.11}"/>`;
+  if(fu.p==='calico')g+=`<ellipse cx="${cx-r*.62}" cy="${cy-ry*.55}" rx="${r*.55}" ry="${ry*.5}" fill="${fu.d}"/><ellipse cx="${cx+r*.68}" cy="${cy-ry*.5}" rx="${r*.45}" ry="${ry*.42}" fill="${fu.d2}"/>`;
+  if(fu.p==='siam')g+=`<ellipse cx="${cx}" cy="${cy+ry*.28}" rx="${r*.5}" ry="${ry*.48}" fill="${fu.d}" opacity=".55"/>`;
+  if(fu.p==='tux')g+=`<path d="M${cx-r*.42} ${cy+ry} Q${cx-r*.46} ${cy+ry*.05} ${cx} ${cy-ry*.12} Q${cx+r*.46} ${cy+ry*.05} ${cx+r*.42} ${cy+ry}Z" fill="${fu.w}"/>`;
+  g+=`</g>`;
+  // má hồng
+  g+=`<ellipse cx="${cx-r*.6}" cy="${ey+r*.22}" rx="${r*.15}" ry="${r*.09}" fill="#ff8fab" opacity=".75"/><ellipse cx="${cx+r*.6}" cy="${ey+r*.22}" rx="${r*.15}" ry="${r*.09}" fill="#ff8fab" opacity=".75"/>`;
+  const ec=fu.p==='tux'?'#fff':O; const es=r*.158;
+  const openEye=(x)=>`<ellipse cx="${x}" cy="${ey}" rx="${es*.86}" ry="${es*1.08}" fill="${fu.p==='tux'?'#2a2226':O}" ${fu.p==='tux'?`stroke="#fff" stroke-width="1.4"`:''}/><circle cx="${x+es*.3}" cy="${ey-es*.42}" r="${es*.38}" fill="#fff"/><circle cx="${x-es*.28}" cy="${ey+es*.4}" r="${es*.16}" fill="#fff"/>`;
+  const closed=(x,up)=>`<path d="M${x-es} ${ey} Q${x} ${ey+(up?-es*1.2:es*1.2)} ${x+es} ${ey}" fill="none" stroke="${ec}" stroke-width="${Math.max(2.2,r*.07)}"/>`;
+  if(mood==='sleep')g+=closed(cx-ex,false)+closed(cx+ex,false);
+  else if(mood==='wink')g+=closed(cx-ex,true)+openEye(cx+ex);
+  else if(mood==='joy')g+=`<path d="M${cx-ex-es} ${ey+es*.4} L${cx-ex+es*.6} ${ey-es*.2} L${cx-ex-es} ${ey-es*.8} M${cx+ex+es} ${ey+es*.4} L${cx+ex-es*.6} ${ey-es*.2} L${cx+ex+es} ${ey-es*.8}" fill="none" stroke="${ec}" stroke-width="${Math.max(2.2,r*.07)}"/>`;
+  else g+=openEye(cx-ex)+openEye(cx+ex);
+  // mũi + miệng ω
+  const my=ey+r*.3,mw=r*.16,mc=fu.p==='tux'?O:O;
+  g+=`<path d="M${cx-r*.07} ${my-r*.1} L${cx+r*.07} ${my-r*.1} L${cx} ${my-r*.02}Z" fill="#ff7f9c" stroke="${mc}" stroke-width="1.4"/>`;
+  if(mood==='wow'||mood==='joy')g+=`<path d="M${cx-mw} ${my+r*.02} Q${cx} ${my+r*.34} ${cx+mw} ${my+r*.02}Z" fill="#c9455f" stroke="${mc}" stroke-width="2"/>`;
+  else g+=`<path d="M${cx-mw} ${my+r*.02} Q${cx-mw/2} ${my+r*.12} ${cx} ${my} Q${cx+mw/2} ${my+r*.12} ${cx+mw} ${my+r*.02}" fill="none" stroke="${mc}" stroke-width="2.2"/>`;
+  // ria
+  const wc=fu.p==='tux'?'#fff':O;
+  g+=`<path d="M${cx-r*.42} ${my-r*.06} L${cx-r*1.1} ${my-r*.18} M${cx-r*.42} ${my+r*.04} L${cx-r*1.08} ${my+r*.1} M${cx+r*.42} ${my-r*.06} L${cx+r*1.1} ${my-r*.18} M${cx+r*.42} ${my+r*.04} L${cx+r*1.08} ${my+r*.1}" stroke="${wc}" stroke-width="1.5" opacity=".7"/>`;
+  if(o.bow)g+=`<g transform="translate(${cx+r*.55} ${cy-ry*.72}) rotate(18)"><path d="M0 0 L-${r*.3} -${r*.18} L-${r*.3} ${r*.18}Z M0 0 L${r*.3} -${r*.18} L${r*.3} ${r*.18}Z" fill="${o.bow}" stroke="${O}" stroke-width="2"/><circle r="${r*.08}" fill="${o.bow}" stroke="${O}" stroke-width="2"/></g>`;
+  if(o.crown)g+=`<path d="M${cx-r*.36} ${cy-ry*.82} L${cx-r*.42} ${cy-ry*1.32} L${cx-r*.16} ${cy-ry*1.08} L${cx} ${cy-ry*1.42} L${cx+r*.16} ${cy-ry*1.08} L${cx+r*.42} ${cy-ry*1.32} L${cx+r*.36} ${cy-ry*.82}Z" fill="#ffd34d" stroke="${O}" stroke-width="2.4"/><circle cx="${cx}" cy="${cy-ry*1.04}" r="${r*.06}" fill="#ff6b8a"/>`;
+  return g;
  }
- function wreath(cls){
-  let leaves='';
-  for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=60+38*Math.cos(a),y=58+38*Math.sin(a),rot=a*180/Math.PI+90;
-   leaves+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2?'#3c9c5c':'#4cb86e'}" stroke="${O}" stroke-width="2.5"/>`;}
-  let berries='';[[30,34],[88,30],[96,70],[26,76],[60,18]].forEach(([x,y])=>{berries+=`<circle cx="${x}" cy="${y}" r="5" fill="#e8434b" stroke="${O}" stroke-width="2.2"/><circle cx="${x+6}" cy="${y+4}" r="4.5" fill="#e8434b" stroke="${O}" stroke-width="2.2"/><circle cx="${x-1.5}" cy="${y-1.5}" r="1.4" fill="#fff"/>`;});
-  return wrap('0 0 120 130',`${leaves}${berries}
-   <path d="M60 96 L44 124 L54 121 L58 130 L62 104" fill="#e0574f" stroke="${O}" stroke-width="2.5"/>
-   <path d="M60 96 L76 124 L66 121 L62 130 L58 104" fill="#d1453b" stroke="${O}" stroke-width="2.5"/>
-   <path d="M60 96 C44 80 30 92 40 102 C46 108 56 102 60 96Z" fill="#f27a6f" stroke="${O}" stroke-width="2.5"/>
-   <path d="M60 96 C76 80 90 92 80 102 C74 108 64 102 60 96Z" fill="#f27a6f" stroke="${O}" stroke-width="2.5"/>
-   <circle cx="60" cy="97" r="6" fill="#e0574f" stroke="${O}" stroke-width="2.5"/>`,cls,'Vòng nguyệt quế');
+ // Mèo ngồi. a: phụ kiện trong tay ('coin','fish','heart','yarn','trophy','wave')
+ function sitCat(fur,mood,cls,label,a,o){
+  const fu=FUR[fur]||FUR.cam;o=o||{};
+  let g=`<path d="M86 118 Q116 116 110 88 Q106 72 96 80" fill="none" stroke="${O}" stroke-width="13"/><path d="M86 118 Q116 116 110 88 Q106 72 96 80" fill="none" stroke="${fu.p==='siam'?fu.d:(fu.p==='calico'?fu.d2:fu.f)}" stroke-width="7.5"/>`;
+  g+=`<ellipse cx="60" cy="100" rx="32" ry="26" fill="${fu.f}" stroke="${O}" stroke-width="3"/>`;
+  if(fu.p==='calico')g+=`<clipPath id="bc${fur}"><ellipse cx="60" cy="100" rx="30.5" ry="24.5"/></clipPath><g clip-path="url(#bc${fur})"><ellipse cx="38" cy="108" rx="16" ry="14" fill="${fu.d}"/><ellipse cx="84" cy="96" rx="12" ry="12" fill="${fu.d2}"/></g>`;
+  if(fu.p==='tabby')g+=`<path d="M32 92 L40 94 M30 104 L39 104 M88 92 L80 94 M90 104 L81 104" stroke="${fu.d}" stroke-width="3.4"/>`;
+  g+=`<ellipse cx="60" cy="104" rx="15" ry="16" fill="${fu.w}" opacity="${fu.p==='plain'?0:.95}"/>`;
+  if(o.collar)g+=`<path d="M38 80 Q60 90 82 80" fill="none" stroke="${o.collar}" stroke-width="6"/><circle cx="60" cy="88" r="5" fill="#ffd34d" stroke="${O}" stroke-width="2"/>`;
+  g+=head(60,52,36,fu,mood,o);
+  const paw=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="6.5" fill="${fu.p==='siam'?fu.d:fu.w==='#fffaf2'?fu.w:fu.f}" stroke="${O}" stroke-width="2.6"/>`;
+  if(a==='coin')g+=`<circle cx="60" cy="104" r="15" fill="#ffd34d" stroke="${O}" stroke-width="2.6"/><circle cx="60" cy="104" r="10.5" fill="none" stroke="#e9a91c" stroke-width="2"/><text x="60" y="109.5" text-anchor="middle" font-size="14" font-weight="800" font-family="Baloo 2,system-ui" fill="#b87900">₫</text>${paw(46,110)}${paw(74,110)}`;
+  else if(a==='fish')g+=`<g transform="translate(60 104) rotate(-12)"><path d="M-18 0 Q-6 -11 8 0 Q-6 11 -18 0Z" fill="#7cc7ff" stroke="${O}" stroke-width="2.4"/><path d="M8 0 L18 -8 L16 0 L18 8Z" fill="#7cc7ff" stroke="${O}" stroke-width="2.4"/><circle cx="-11" cy="-2" r="1.8" fill="${O}"/></g>${paw(46,112)}${paw(74,112)}`;
+  else if(a==='heart')g+=heart(60,92,1.3,'#ff7fa0')+paw(46,112)+paw(74,112);
+  else if(a==='yarn')g+=`<circle cx="60" cy="106" r="13" fill="#ff8fb1" stroke="${O}" stroke-width="2.6"/><path d="M49 100 Q60 108 71 100 M48 108 Q60 116 72 108 M54 94 Q64 104 58 118" fill="none" stroke="#e05f8a" stroke-width="2"/>${paw(46,112)}${paw(74,112)}`;
+  else if(a==='trophy')g+=`<g transform="translate(60 98)"><path d="M-13 -12 H13 V0 Q13 12 0 12 Q-13 12 -13 0Z" fill="#ffd34d" stroke="${O}" stroke-width="2.6"/><path d="M-13 -8 Q-22 -8 -20 0 Q-18 6 -12 4 M13 -8 Q22 -8 20 0 Q18 6 12 4" fill="none" stroke="${O}" stroke-width="2.4"/><rect x="-4" y="12" width="8" height="6" fill="#e9a91c" stroke="${O}" stroke-width="2"/><rect x="-10" y="18" width="20" height="6" rx="2" fill="#b07040" stroke="${O}" stroke-width="2.2"/>${sparkle(0,-2,5,'#fff')}</g>${paw(44,112)}${paw(76,112)}`;
+  else if(a==='wave')g+=`${paw(46,118)}<g transform="translate(86 74) rotate(-30)"><ellipse cx="0" cy="0" rx="8" ry="11" fill="${fu.f}" stroke="${O}" stroke-width="2.6"/></g>`;
+  else g+=paw(46,118)+paw(74,118);
+  return wrap('0 0 124 130',g,cls,label);
  }
- function ginger(cls){
-  const shape=(st,sw,fill)=>`<g fill="${fill}" stroke="${st}" stroke-width="${sw}">
-   <circle cx="50" cy="30" r="21"/>
-   <rect x="16" y="50" width="68" height="20" rx="10"/>
-   <rect x="28" y="46" width="44" height="46" rx="18"/>
-   <rect x="27" y="80" width="20" height="34" rx="10" transform="rotate(12 37 97)"/>
-   <rect x="53" y="80" width="20" height="34" rx="10" transform="rotate(-12 63 97)"/></g>`;
-  return wrap('0 0 100 122',`${shape(O,7,O)}${shape('none',0,'#d08a4e')}
-   <path d="M20 54 q3 4 0 8 q-3 4 0 8 M80 54 q-3 4 0 8 q3 4 0 8 M31 104 q5 2 10 0 M59 104 q5 2 10 0" fill="none" stroke="#fff" stroke-width="2.6"/>
-   ${face(50,28,1,9)}
-   <circle cx="50" cy="60" r="4" fill="#e8434b" stroke="${O}" stroke-width="2"/><circle cx="50" cy="74" r="4" fill="#4cb86e" stroke="${O}" stroke-width="2"/>
-   <path d="M38 50 L50 56 L62 50 L62 58 L50 54 L38 58Z" fill="#e8434b" stroke="${O}" stroke-width="2"/>`,cls,'Bánh gừng');
+ // Mèo nằm cuộn tròn kiểu "ổ bánh mì"
+ function loafCat(fur,cls,label){
+  const fu=FUR[fur]||FUR.xam;
+  let g=`<path d="M22 104 Q0 104 10 86" fill="none" stroke="${O}" stroke-width="11"/><path d="M22 104 Q0 104 10 86" fill="none" stroke="${fu.f}" stroke-width="6"/>`;
+  g+=`<path d="M18 112 Q14 72 60 70 Q110 70 108 108 Q108 116 98 116 L28 116 Q18 116 18 112Z" fill="${fu.f}" stroke="${O}" stroke-width="3"/>`;
+  if(fu.p==='calico')g+=`<path d="M24 110 Q22 86 44 80 Q54 96 46 114Z" fill="${fu.d}"/><path d="M92 82 Q106 92 104 110 L88 112 Q86 92 92 82Z" fill="${fu.d2}"/>`;
+  if(fu.p==='tabby')g+=`<path d="M40 76 L44 86 M56 72 L58 84 M72 74 L72 86" stroke="${fu.d}" stroke-width="3.4"/>`;
+  g+=`<ellipse cx="50" cy="114" rx="9" ry="5.5" fill="${fu.w}" stroke="${O}" stroke-width="2.4"/><ellipse cx="74" cy="114" rx="9" ry="5.5" fill="${fu.w}" stroke="${O}" stroke-width="2.4"/>`;
+  g+=head(64,62,30,fu,'happy');
+  return wrap('0 0 124 124',g,cls,label);
  }
- function snowman(cls){
-  const sh=(st,sw,fill)=>`<g fill="${fill}" stroke="${st}" stroke-width="${sw}"><circle cx="50" cy="88" r="30"/><circle cx="50" cy="44" r="22"/></g>`;
-  return wrap('0 0 100 122',`${sh(O,7,O)}${sh('none',0,'#ffffff')}
-   <path d="M30 34 Q50 26 70 34 L66 30 L64 8 Q50 4 36 8 L34 30Z" fill="#3d4a6b" stroke="${O}" stroke-width="3"/>
-   <rect x="28" y="28" width="44" height="8" rx="4" fill="#3d4a6b" stroke="${O}" stroke-width="3"/>
-   <rect x="35" y="20" width="30" height="6" fill="#e8434b"/>
-   ${face(50,44,0.9,8)}
-   <path d="M50 49 L64 52 L50 54Z" fill="#ff9a3c" stroke="${O}" stroke-width="2"/>
-   <path d="M30 62 Q50 72 70 62 L70 70 Q50 80 30 70Z" fill="#e8434b" stroke="${O}" stroke-width="3"/>
-   <path d="M60 70 L64 92 L54 90 L52 72" fill="#e8434b" stroke="${O}" stroke-width="3"/>
-   <circle cx="50" cy="84" r="3.2" fill="${O}"/><circle cx="50" cy="97" r="3.2" fill="${O}"/>
-   <path d="M22 80 L6 66 M10 70 L4 72 M10 70 L10 63 M78 80 L94 66 M90 70 L96 72 M90 70 L90 63" stroke="#8a5a36" stroke-width="3.4" fill="none"/>`,cls,'Người tuyết');
+ // Mèo ngủ trong ổ
+ function sleepCat(fur,cls,label){
+  const fu=FUR[fur]||FUR.trang;
+  let g=`<ellipse cx="62" cy="96" rx="54" ry="20" fill="#ffb0c4" stroke="${O}" stroke-width="3"/><ellipse cx="62" cy="88" rx="44" ry="12" fill="#ffd8e2" stroke="${O}" stroke-width="2.4"/>`;
+  g+=`<path d="M24 88 Q26 58 62 58 Q98 58 100 88Z" fill="${fu.f}" stroke="${O}" stroke-width="3"/><path d="M92 86 Q112 84 100 70" fill="none" stroke="${O}" stroke-width="10"/><path d="M92 86 Q112 84 100 70" fill="none" stroke="${fu.f}" stroke-width="5.5"/>`;
+  g+=head(44,64,22,fu,'sleep');
+  g+=`<text x="76" y="40" font-family="Baloo 2,system-ui" font-weight="800" font-size="16" fill="#8fa7d8">z</text><text x="88" y="28" font-family="Baloo 2,system-ui" font-weight="800" font-size="12" fill="#8fa7d8">z</text>`;
+  return wrap('0 0 124 120',g,cls,label);
  }
- function cane(cls){
-  const d='M22 112 L22 34 Q22 12 42 12 Q62 12 62 32';
-  return wrap('0 0 80 120',`<path d="${d}" fill="none" stroke="${O}" stroke-width="18"/><path d="${d}" fill="none" stroke="#fff" stroke-width="12"/><path d="${d}" fill="none" stroke="#e8434b" stroke-width="12" stroke-linecap="butt" stroke-dasharray="7 8"/>
-   <path d="M18 40 Q34 32 44 44" fill="none" stroke="#3c9c5c" stroke-width="0"/>`,cls,'Kẹo gậy');
- }
- function gift(cls,c1,c2){
-  c1=c1||'#5bb6ff';c2=c2||'#ffd34d';
-  return wrap('0 0 100 100',`<rect x="14" y="44" width="72" height="50" rx="6" fill="${c1}" stroke="${O}" stroke-width="3"/>
-   <rect x="8" y="32" width="84" height="16" rx="5" fill="${c1}" stroke="${O}" stroke-width="3"/>
-   <rect x="43" y="32" width="14" height="62" fill="${c2}" stroke="${O}" stroke-width="3"/>
-   <path d="M50 32 C34 10 18 20 30 30 C36 34 46 33 50 32Z M50 32 C66 10 82 20 70 30 C64 34 54 33 50 32Z" fill="${c2}" stroke="${O}" stroke-width="3"/>
-   ${face(50,70,0.75,8)}`,cls,'Hộp quà');
- }
- function holly(cls){
-  return wrap('0 0 60 40',`<path d="M30 22 C20 8 8 14 4 8 C6 16 2 20 8 24 C4 28 10 32 14 30 C18 34 26 30 30 22Z" fill="#4cb86e" stroke="${O}" stroke-width="2.4"/>
-   <path d="M30 22 C40 8 52 14 56 8 C54 16 58 20 52 24 C56 28 50 32 46 30 C42 34 34 30 30 22Z" fill="#3c9c5c" stroke="${O}" stroke-width="2.4"/>
-   <circle cx="26" cy="24" r="5" fill="#e8434b" stroke="${O}" stroke-width="2"/><circle cx="34" cy="24" r="5" fill="#e8434b" stroke="${O}" stroke-width="2"/><circle cx="30" cy="17" r="5" fill="#e8434b" stroke="${O}" stroke-width="2"/>`,cls);
- }
- function lights(){
-  const cs=['#ff6b6b','#ffd34d','#5bb6ff','#5fd38a','#ff9ad5'];
-  let p='';for(let i=0;i<5;i++){const x=8+i*16;p+=`<g class="bulb b${i}"><rect x="${x-2.5}" y="${i%2?12:9}" width="5" height="4" rx="1" fill="#556"/><ellipse cx="${x}" cy="${(i%2?12:9)+11}" rx="4.5" ry="7" fill="${cs[i]}" stroke="${O}" stroke-width="1.6"/></g>`;}
-  return `<svg class="lights" aria-hidden="true" width="100%" height="34"><defs><pattern id="lightsPat" width="80" height="34" patternUnits="userSpaceOnUse"><path d="M0 9 Q20 16 40 9 Q60 16 80 9" fill="none" stroke="#3c6b4f" stroke-width="2"/>${p}</pattern></defs><rect width="100%" height="34" fill="url(#lightsPat)"/></svg>`;
- }
- function icon(maskable){
-  // Biểu tượng app: cây thông cười trên nền đỏ ấm
-  const bg=maskable?'<rect width="512" height="512" fill="#e0574f"/>':'<rect width="512" height="512" rx="112" fill="#e0574f"/>';
-  const s=maskable?2.3:2.9, tx=256-60*s, ty=maskable?256-84*s:256-86*s;
-  let snow='';[[70,90],[430,120],[110,400],[410,380],[60,250],[450,260]].forEach(([x,y])=>{snow+=`<circle cx="${x}" cy="${y}" r="9" fill="#fff" opacity=".85"/>`;});
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg}${maskable?'':snow}<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">${tree('').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g></svg>`;
- }
-
- function santa(cls){
-  return wrap('0 0 110 136',`
-   <path d="M20 128 Q16 92 34 80 L76 80 Q94 92 90 128 Z" fill="#e0574f" stroke="${O}" stroke-width="3"/>
-   <rect x="22" y="104" width="66" height="10" rx="3" fill="#3b2a26"/>
-   <rect x="48" y="102" width="14" height="14" rx="2" fill="#ffd34d" stroke="${O}" stroke-width="2.5"/>
-   <path d="M20 128 Q55 136 90 128" fill="none" stroke="#fff" stroke-width="8"/>
-   <path d="M55 80 L55 128" stroke="#fff" stroke-width="7"/>
-   <circle cx="14" cy="100" r="9" fill="#fff" stroke="${O}" stroke-width="2.5"/><circle cx="96" cy="100" r="9" fill="#fff" stroke="${O}" stroke-width="2.5"/>
-   <circle cx="55" cy="50" r="24" fill="#ffd9c2" stroke="${O}" stroke-width="3"/>
-   <path d="M30 54 Q28 74 40 82 Q48 92 55 88 Q62 92 70 82 Q82 74 80 54 Q72 66 55 64 Q38 66 30 54Z" fill="#fff" stroke="${O}" stroke-width="3"/>
-   <path d="M44 62 Q55 56 66 62 Q60 67 55 64 Q50 67 44 62Z" fill="#fff" stroke="${O}" stroke-width="2.5"/>
-   <path d="M30 36 Q36 4 74 10 Q96 14 98 40" fill="#e0574f" stroke="${O}" stroke-width="3"/>
-   <circle cx="98" cy="42" r="8" fill="#fff" stroke="${O}" stroke-width="2.5"/>
-   <rect x="26" y="28" width="58" height="13" rx="6.5" fill="#fff" stroke="${O}" stroke-width="3"/>
-   <path d="M44 50 q3 -4 6 0 M60 50 q3 -4 6 0" fill="none" stroke="${O}" stroke-width="2.6"/>
-   <ellipse cx="40" cy="56" rx="4" ry="2.4" fill="#ff8fa3" opacity=".8"/><ellipse cx="70" cy="56" rx="4" ry="2.4" fill="#ff8fa3" opacity=".8"/>
-   <circle cx="55" cy="56" r="4" fill="#ff9e8f" stroke="${O}" stroke-width="2"/>`,cls,'Ông già Noel');
- }
- function reindeer(cls){
-  const ant=(d)=>`<path d="${d}" fill="none" stroke="${O}" stroke-width="9"/><path d="${d}" fill="none" stroke="#b07040" stroke-width="5"/>`;
-  return wrap('0 0 110 124',`
-   ${ant('M38 40 L28 14 M30 20 L18 16 M32 28 L22 30')}${ant('M72 40 L82 14 M80 20 L92 16 M78 28 L88 30')}
-   <ellipse cx="22" cy="50" rx="12" ry="7" transform="rotate(-25 22 50)" fill="#c98a4b" stroke="${O}" stroke-width="3"/>
-   <ellipse cx="88" cy="50" rx="12" ry="7" transform="rotate(25 88 50)" fill="#c98a4b" stroke="${O}" stroke-width="3"/>
-   <path d="M30 60 Q30 36 55 36 Q80 36 80 60 L78 92 Q76 116 55 116 Q34 116 32 92 Z" fill="#c98a4b" stroke="${O}" stroke-width="3"/>
-   <ellipse cx="55" cy="98" rx="20" ry="16" fill="#f1d2ad" stroke="${O}" stroke-width="3"/>
-   ${face(55,66,1,8)}
-   <circle cx="55" cy="90" r="9" fill="#e8434b" stroke="${O}" stroke-width="2.6"/><circle cx="52" cy="87" r="2.6" fill="#fff"/>
-   <path d="M48 106 Q55 111 62 106" fill="none" stroke="${O}" stroke-width="2.4"/>`,cls,'Tuần lộc');
- }
- function stocking(cls){
-  return wrap('0 0 80 110',`<path d="M22 26 L58 26 L58 70 Q58 96 34 100 Q12 102 10 86 Q10 74 24 72 L22 26Z" fill="#e0574f" stroke="${O}" stroke-width="3"/>
-   <path d="M24 72 Q14 74 12 84" fill="none" stroke="#fff" stroke-width="0"/>
-   <path d="M14 84 Q14 98 32 98" fill="none" stroke="#fff" stroke-width="6" opacity=".9"/>
-   <rect x="16" y="12" width="48" height="18" rx="7" fill="#fff" stroke="${O}" stroke-width="3"/>
-   <path d="M34 46 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1z" fill="#ffd34d" stroke="${O}" stroke-width="2"/>
-   <path d="M60 14 Q70 2 62 0" fill="none" stroke="${O}" stroke-width="2.4"/>`,cls,'Chiếc tất Noel');
- }
- function bell(cls){
-  return wrap('0 0 90 90',`<path d="M45 14 Q24 16 22 44 Q22 58 12 66 L78 66 Q68 58 68 44 Q66 16 45 14Z" fill="#ffd34d" stroke="${O}" stroke-width="3"/>
-   <rect x="10" y="64" width="70" height="8" rx="4" fill="#f5b93a" stroke="${O}" stroke-width="3"/>
-   <circle cx="45" cy="78" r="7" fill="#f5b93a" stroke="${O}" stroke-width="3"/>
-   <path d="M30 30 Q34 22 42 22" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
-   <path d="M45 14 C33 2 22 6 30 14 C34 17 41 16 45 14Z M45 14 C57 2 68 6 60 14 C56 17 49 16 45 14Z" fill="#e8434b" stroke="${O}" stroke-width="2.6"/>
-   <circle cx="45" cy="14" r="4" fill="#e8434b" stroke="${O}" stroke-width="2.4"/>
-   ${face(45,48,0.8,7)}`,cls,'Chuông Noel');
- }
+ // Logo: đầu mèo cam cười, có nơ hồng
+ function logo(cls){return wrap('0 0 120 112',head(60,64,40,FUR.cam,'happy',{bow:'#ff7fa0'}),cls,'Mèo con');}
+ function tree(cls){return logo(cls);}
+ function wreath(cls){return wrap('0 0 120 112',head(60,64,40,FUR.tam,'wink',{bow:'#7cc7ff'}),cls,'Mèo tam thể nháy mắt');}
+ function ginger(cls){return sitCat('cam','happy',cls,'Mèo cam','fish');}
+ function snowman(cls){return sitCat('trang','happy',cls,'Mèo trắng','heart',{bow:'#ff7fa0'});}
+ function santa(cls){return sitCat('xam','wink',cls,'Mèo xám vẫy tay','wave',{collar:'#ff7fa0'});}
+ function reindeer(cls){return loafCat('tam',cls,'Mèo tam thể nằm');}
+ function cane(cls){return fish(cls);}
+ function fish(cls,c){c=c||'#7cc7ff';return wrap('0 0 80 44',`<path d="M8 22 Q26 2 52 22 Q26 42 8 22Z" fill="${c}" stroke="${O}" stroke-width="3"/><path d="M52 22 L72 8 L68 22 L72 36Z" fill="${c}" stroke="${O}" stroke-width="3"/><circle cx="20" cy="19" r="3" fill="${O}"/><path d="M30 14 Q34 22 30 30 M38 14 Q42 22 38 30" fill="none" stroke="${O}" stroke-width="2" opacity=".45"/>`,'fish '+(cls||''));}
+ function gift(cls,c1,c2){c1=c1||'#ff8fb1';c2=c2||'#e05f8a';return wrap('0 0 90 90',`<path d="M70 70 Q86 78 82 86" fill="none" stroke="${c2}" stroke-width="3"/><circle cx="44" cy="46" r="32" fill="${c1}" stroke="${O}" stroke-width="3"/><path d="M16 36 Q44 52 72 34 M13 52 Q44 70 75 52 M28 18 Q50 40 40 77 M54 15 Q70 40 62 75" fill="none" stroke="${c2}" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#fff" opacity=".55"/>`,'yarn '+(cls||''));}
+ function paw(cls,c){c=c||'#ff8fb1';return wrap('0 0 60 60',`<ellipse cx="30" cy="38" rx="15" ry="12.5" fill="${c}" stroke="${O}" stroke-width="2.6"/><ellipse cx="13" cy="22" rx="6" ry="7.5" fill="${c}" stroke="${O}" stroke-width="2.4"/><ellipse cx="25" cy="13" rx="6" ry="7.5" fill="${c}" stroke="${O}" stroke-width="2.4"/><ellipse cx="38" cy="13" rx="6" ry="7.5" fill="${c}" stroke="${O}" stroke-width="2.4"/><ellipse cx="49" cy="23" rx="6" ry="7.5" fill="${c}" stroke="${O}" stroke-width="2.4"/>`,'paw '+(cls||''));}
+ function holly(cls){return paw(cls);}
+ function stocking(cls){return fish(cls,'#ffb35c');}
+ function bell(cls){return wrap('0 0 90 90',`<path d="M24 22 Q45 34 66 22" fill="none" stroke="#ff7fa0" stroke-width="7"/><circle cx="45" cy="54" r="24" fill="#ffd34d" stroke="${O}" stroke-width="3"/><path d="M23 52 H67" stroke="${O}" stroke-width="2.6"/><circle cx="45" cy="64" r="4.5" fill="${O}"/><path d="M45 68 V76" stroke="${O}" stroke-width="2.6"/><circle cx="37" cy="44" r="5" fill="#fff" opacity=".7"/>`,'bell '+(cls||''));}
+ function coin(cls){return wrap('0 0 60 60',`<circle cx="30" cy="30" r="25" fill="#ffd34d" stroke="${O}" stroke-width="3"/><circle cx="30" cy="30" r="18" fill="none" stroke="#e9a91c" stroke-width="2.6"/>${head(30,33,11,{f:'#ffe48a',d:'#e9a91c',w:'#ffe48a',p:'plain'},'happy')}`,'coin '+(cls||''));}
+ // Đồ chơi treo: dây + cuộn len / cá / chuông
  function ornament(c,len,cls){
-  len=len||40;const y=len;
-  return wrap(`0 0 40 ${y+44}`,`<path d="M20 0 L20 ${y}" stroke="${O}" stroke-width="1.6" opacity=".7"/>
-   <rect x="14" y="${y}" width="12" height="8" rx="2" fill="#f5b93a" stroke="${O}" stroke-width="2"/>
-   <circle cx="20" cy="${y+24}" r="16" fill="${c}" stroke="${O}" stroke-width="2.6"/>
-   <path d="M5 ${y+22} Q20 ${y+30} 35 ${y+22}" fill="none" stroke="#fff" stroke-width="3" opacity=".85"/>
-   <circle cx="14" cy="${y+17}" r="4" fill="#fff" opacity=".7"/>`,'orn '+(cls||''));
+  len=len||40;const y=len;const kinds=['yarn','fish','bell','paw'];const k=kinds[Math.round(len/10)%4];
+  let toy='';
+  if(k==='yarn')toy=`<circle cx="20" cy="${y+18}" r="14" fill="${c}" stroke="${O}" stroke-width="2.6"/><path d="M8 ${y+12} Q20 ${y+22} 32 ${y+12} M8 ${y+22} Q20 ${y+32} 32 ${y+22}" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+  else if(k==='fish')toy=`<g transform="translate(20 ${y+16}) rotate(90)"><path d="M-12 0 Q-2 -9 8 0 Q-2 9 -12 0Z" fill="${c}" stroke="${O}" stroke-width="2.4"/><path d="M8 0 L16 -6 L14 0 L16 6Z" fill="${c}" stroke="${O}" stroke-width="2.4"/></g>`;
+  else if(k==='bell')toy=`<circle cx="20" cy="${y+16}" r="12" fill="${c}" stroke="${O}" stroke-width="2.6"/><path d="M9 ${y+15} H31" stroke="${O}" stroke-width="2"/><circle cx="20" cy="${y+21}" r="2.6" fill="${O}"/>`;
+  else toy=`<g transform="translate(2 ${y})">${'<ellipse cx="18" cy="20" rx="9" ry="7.5" fill="C" stroke="O" stroke-width="2.2"/><ellipse cx="8" cy="10" rx="3.8" ry="4.6" fill="C" stroke="O" stroke-width="2"/><ellipse cx="15" cy="5" rx="3.8" ry="4.6" fill="C" stroke="O" stroke-width="2"/><ellipse cx="23" cy="5" rx="3.8" ry="4.6" fill="C" stroke="O" stroke-width="2"/><ellipse cx="30" cy="10" rx="3.8" ry="4.6" fill="C" stroke="O" stroke-width="2"/>'.replace(/C/g,c).replace(/"O"/g,'"'+O+'"')}</g>`;
+  return wrap(`0 0 40 ${y+36}`,`<path d="M20 0 L20 ${y+4}" stroke="${O}" stroke-width="1.6" opacity=".7"/>${toy}`,'orn '+(cls||''));
  }
- function flake(cls){
-  let d='';for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a),p=(r)=>(20+r*c).toFixed(1)+' '+(20+r*s).toFixed(1);
-   d+=`M20 20 L${p(17)} `;const bx=20+10*c,by=20+10*s;[1,-1].forEach(k=>{const b=a+k*0.7;d+=`M${bx.toFixed(1)} ${by.toFixed(1)} L${(bx+6*Math.cos(b)).toFixed(1)} ${(by+6*Math.sin(b)).toFixed(1)} `;});}
-  return `<svg class="flake ${cls||''}" viewBox="0 0 40 40" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
+ // Dây cờ đuôi nheo hình cá và dấu chân
+ function lights(){
+  const cols=['#ff8fb1','#ffd34d','#7cc7ff','#9be3b4','#c9a7ff','#ffb35c'];let s='',x=10,i=0;
+  while(x<1200){const c=cols[i%cols.length],y=10+Math.sin(x/1200*Math.PI)*10;
+   if(i%3===2)s+=`<g transform="translate(${x} ${y})"><path d="M-7 0 Q0 -5 7 0" fill="none" stroke="none"/><g transform="translate(-9 2) scale(.32)">${'<ellipse cx="30" cy="38" rx="15" ry="12.5" fill="C"/><ellipse cx="13" cy="22" rx="6" ry="7.5" fill="C"/><ellipse cx="25" cy="13" rx="6" ry="7.5" fill="C"/><ellipse cx="38" cy="13" rx="6" ry="7.5" fill="C"/><ellipse cx="49" cy="23" rx="6" ry="7.5" fill="C"/>'.replace(/C/g,c)}</g></g>`;
+   else s+=`<path class="bulb b${i%5}" d="M${x-11} ${y} L${x+11} ${y} L${x} ${y+20}Z" fill="${c}" stroke="${O}" stroke-width="1.6"/>`;
+   x+=34;i++;}
+  return `<svg class="lights" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true" style="height:40px"><path d="M0 8 Q600 30 1200 8" fill="none" stroke="${O}" stroke-width="2" opacity=".55"/>${s}</svg>`;
  }
+ // Hạt rơi: dấu chân mèo (thay bông tuyết)
+ function flake(cls){return `<svg class="flake ${cls||''}" viewBox="0 0 60 60" aria-hidden="true"><g fill="currentColor"><ellipse cx="30" cy="38" rx="15" ry="12.5"/><ellipse cx="13" cy="22" rx="6" ry="7.5"/><ellipse cx="25" cy="13" rx="6" ry="7.5"/><ellipse cx="38" cy="13" rx="6" ry="7.5"/><ellipse cx="49" cy="23" rx="6" ry="7.5"/></g></svg>`;}
+ // Phố mèo: đồi cỏ pastel, nhà mái tai mèo, mèo ngồi, cuộn len
  function village(cls){
-  // Làng tuyết: đồi, cây thông phủ tuyết, nhà có cửa sổ sáng đèn
-  const pine=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-4" y="-4" width="8" height="10" fill="#8a5a36"/><path d="M0 -60 L22 -22 L12 -22 L28 0 L-28 0 L-12 -22 L-22 -22Z" fill="${c}" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M0 -60 L9 -44 Q0 -40 -9 -44Z M-16 -22 Q0 -16 16 -22 L12 -26 Q0 -22 -12 -26Z" fill="#fff"/></g>`;
-  const house=(x,y,s,w)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-36" width="60" height="36" fill="${w}" stroke="${O}" stroke-width="2.4"/><rect x="12" y="-66" width="10" height="20" fill="#8a5a36" stroke="${O}" stroke-width="2"/><path d="M-38 -34 L0 -62 L38 -34Z" fill="#fff" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/><rect x="-20" y="-26" width="12" height="12" rx="2" fill="#ffd86b" stroke="${O}" stroke-width="2"/><rect x="8" y="-26" width="12" height="12" rx="2" fill="#ffd86b" stroke="${O}" stroke-width="2"/><path d="M-6 0 L-6 -16 Q0 -22 6 -16 L6 0" fill="#7a4a2e" stroke="${O}" stroke-width="2"/><path d="M17 -70 q-6 -8 2 -14 q8 -6 2 -14" fill="none" stroke="#c9d6e2" stroke-width="4" opacity=".8"/></g>`;
+  const house=(x,y,s,w,r)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-28" y="-34" width="56" height="34" rx="4" fill="${w}" stroke="${O}" stroke-width="2.4"/><path d="M-36 -32 L-30 -64 L-14 -50 L14 -50 L30 -64 L36 -32Z" fill="${r}" stroke="${O}" stroke-width="2.4"/><path d="M-30 -56 L-26 -46 L-20 -50Z M30 -56 L26 -46 L20 -50Z" fill="#ff9fb5"/><circle cx="-8" cy="-42" r="2.2" fill="${O}"/><circle cx="8" cy="-42" r="2.2" fill="${O}"/><rect x="-18" y="-24" width="12" height="11" rx="3" fill="#fff1b8" stroke="${O}" stroke-width="2"/><path d="M6 0 V-18 Q12 -24 18 -18 V0" fill="#ffd8e2" stroke="${O}" stroke-width="2"/></g>`;
+  const sil=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M10 0 Q30 0 26 -18 Q24 -26 18 -22" fill="none" stroke="${c}" stroke-width="5"/><ellipse cx="0" cy="-12" rx="13" ry="12"/><ellipse cx="0" cy="-30" rx="11" ry="10"/><path d="M-10 -34 L-9 -46 L-3 -38Z M10 -34 L9 -46 L3 -38Z"/></g>`;
+  const bush=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-24 0 Q-30 -18 -14 -20 Q-10 -34 4 -28 Q18 -36 22 -18 Q34 -14 26 0Z" fill="${c}" stroke="${O}" stroke-width="2.2"/><circle cx="-6" cy="-14" r="3" fill="#ffd34d"/><circle cx="10" cy="-18" r="3" fill="#ff8fb1"/></g>`;
+  const yarn=(x,y,r,c)=>`<circle cx="${x}" cy="${y-r}" r="${r}" fill="${c}" stroke="${O}" stroke-width="2"/><path d="M${x-r*.8} ${y-r*1.2} Q${x} ${y-r*.6} ${x+r*.8} ${y-r*1.3}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>`;
   return `<svg class="village ${cls||''}" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-   <path d="M0 110 Q150 70 320 100 T640 92 T960 96 T1200 84 L1200 170 L0 170Z" fill="var(--hill2,#e6eff6)"/>
-   ${pine(90,108,0.8,'#3c9c5c')}${pine(150,104,0.62,'#4cb86e')}${house(260,112,0.9,'#e0574f')}${pine(380,104,0.75,'#3c9c5c')}${pine(560,100,0.7,'#4cb86e')}${house(700,104,0.8,'#f5b93a')}${pine(820,106,0.85,'#3c9c5c')}${pine(880,102,0.6,'#4cb86e')}${house(1010,104,0.9,'#5bb6ff')}${pine(1130,96,0.78,'#3c9c5c')}
-   <path d="M0 138 Q200 112 420 132 T820 128 T1200 124 L1200 170 L0 170Z" fill="var(--hill1,#ffffff)" stroke="#d9e6f0" stroke-width="2"/>
-   ${pine(40,150,0.9,'#2f8a55')}${pine(470,148,1,'#2f8a55')}${pine(530,152,0.7,'#3c9c5c')}${pine(1180,148,1,'#2f8a55')}
+   <path d="M0 110 Q150 74 320 100 T640 92 T960 96 T1200 84 L1200 170 L0 170Z" fill="var(--hill2,#d8f0dc)"/>
+   ${bush(80,106,1,'#8fd19e')}${house(250,110,0.9,'#ffe1c2','#ff9fb5')}${sil(360,102,0.8,'#b9a3c9')}${bush(470,100,0.8,'#9be3b4')}${house(690,104,0.82,'#fff1b8','#7cc7ff')}${sil(800,100,0.7,'#e6a88a')}${bush(880,100,0.7,'#8fd19e')}${house(1010,104,0.9,'#e3e8ff','#ffb35c')}${bush(1140,96,0.9,'#9be3b4')}
+   <path d="M0 138 Q200 114 420 132 T820 128 T1200 124 L1200 170 L0 170Z" fill="var(--hill1,#eaf8ea)" stroke="#bfe3c6" stroke-width="2"/>
+   ${yarn(150,150,10,'#ff8fb1')}${sil(560,152,1,'#d79a7b')}${yarn(620,150,8,'#7cc7ff')}${bush(980,150,0.9,'#8fd19e')}${yarn(1090,150,11,'#ffd34d')}
   </svg>`;
  }
+ // Trời pastel: hồng đào, mây bông, mặt trăng có mèo ngủ
  function sky(cls){
-  let st='';[[60,30,5],[140,70,3],[220,22,4],[330,54,3],[420,26,5],[520,70,3],[610,30,4],[700,60,3],[780,24,5],[860,66,3],[940,34,4],[1040,58,3],[1120,26,5]].forEach(([x,y,r])=>{st+=star(x,y,r*1.6,'#fff3b0').replace('stroke-width="3"','stroke-width="0"');});
-  return `<svg class="sky ${cls||''}" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset="1" stop-color="#2f5d7c"/></linearGradient></defs><rect width="1200" height="200" fill="url(#skyG)"/>${st}<circle cx="1040" cy="56" r="30" fill="#fff6d6"/><circle cx="1030" cy="48" r="6" fill="#efe3b8"/><circle cx="1050" cy="66" r="4" fill="#efe3b8"/></svg>`;
+  const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".9"><ellipse cx="0" cy="0" rx="34" ry="16"/><ellipse cx="-22" cy="4" rx="20" ry="12"/><ellipse cx="24" cy="5" rx="22" ry="12"/><ellipse cx="4" cy="-10" rx="20" ry="14"/></g>`;
+  let st='';[[60,30],[230,60],[420,24],[600,64],[760,30],[930,58],[1120,30]].forEach(([x,y],i)=>{st+=sparkle(x,y,5+(i%3)*2,'#fff');});
+  return `<svg class="sky ${cls||''}" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9e4"/><stop offset=".55" stop-color="#ffe9d6"/><stop offset="1" stop-color="#fff3d0"/></linearGradient></defs><rect width="1200" height="200" fill="url(#skyG)"/>${st}${cloud(160,46,1.1)}${cloud(520,30,.8)}${cloud(880,54,1)}${cloud(1110,110,.7)}</svg>`;
  }
- return {tree,wreath,ginger,snowman,cane,gift,holly,lights,icon,santa,reindeer,stocking,bell,ornament,flake,village,sky};
+ // Biểu tượng app: đầu mèo cam trên nền hồng
+ function icon(maskable){
+  const pad=maskable?0.62:0.8,s=512,r=s*0.5*pad*0.82;
+  const bg=maskable?`<rect width="512" height="512" fill="#ff9fb5"/>`:`<rect x="16" y="16" width="480" height="480" rx="112" fill="#ff9fb5"/>`;
+  const dots=`<g fill="#fff" opacity=".35"><circle cx="96" cy="110" r="10"/><circle cx="420" cy="96" r="7"/><circle cx="430" cy="420" r="11"/><circle cx="84" cy="410" r="7"/></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${bg}${dots}<ellipse cx="256" cy="${256+r*0.98}" rx="${r*0.9}" ry="${r*0.14}" fill="#e2768f" opacity=".5"/>${head(256,268,r,FUR.cam,'happy',{bow:'#7cc7ff'}).replace(/stroke-width="3"/g,'stroke-width="'+(r*0.075).toFixed(1)+'"').replace(/stroke-width="2.4"/g,'stroke-width="'+(r*0.06).toFixed(1)+'"').replace(/stroke-width="2"/g,'stroke-width="'+(r*0.05).toFixed(1)+'"')}</svg>`;
+ }
+ return {tree,wreath,ginger,snowman,cane,gift,holly,lights,icon,santa,reindeer,stocking,bell,ornament,flake,village,sky,logo,sitCat,loafCat,sleepCat,fish,paw,coin,head,FUR};
 })();
 if(typeof module!=='undefined')module.exports=ART;
 
@@ -886,7 +938,7 @@ function startData(){
    if(unsaved&&loc&&loc.meta){S={meta:normMeta(loc.meta),tx:Array.isArray(loc.tx)?loc.tx:[]};touchAll();toast('Đã gửi nốt thay đổi lần trước chưa kịp lưu');}
    else if(meta||tx.length){S={meta:normMeta(meta||defMeta()),tx};lsSave();setSync(fromCache&&!navigator.onLine?'err':'ok');if(!meta)touch('meta');}
    else{S={meta:defMeta(),tx:[]};setSync('ok');}
-   render();findOrphans();return;
+   checkMilestones(true);render();findOrphans();return;
   }
   if(viaGet)return;
   keys.forEach(k=>dbKeys.add(k));
@@ -910,7 +962,7 @@ const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||
 let installEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;});
 function showLogin(msg){
- $('#app').innerHTML=`<div class="login"><div class="login-bg" aria-hidden="true"><div class="moon"></div></div>${snowHTML()}<div class="login-ground" aria-hidden="true">${ART.village()}</div><div class="card login-card"><div class="wreath-top">${ART.wreath()}</div><h1>Sổ chi tiêu cá nhân</h1><div class="hello">Giáng sinh an lành, chi tiêu nhẹ nhàng!</div><div class="scene"><div class="side">${ART.santa()}</div><div>${ART.tree()}<div class="gifts">${ART.gift("","#ff8fa3","#ffd34d")}${ART.gift("","#5bb6ff","#ffd34d")}</div></div><div class="side">${ART.reindeer()}</div></div>
+ $('#app').innerHTML=`<div class="login"><div class="login-bg" aria-hidden="true">${ART.sky()}</div>${snowHTML()}<div class="login-ground" aria-hidden="true">${ART.village()}</div><div class="card login-card"><div class="wreath-top">${ART.wreath()}</div><h1>Sổ chi tiêu cá nhân</h1><div class="hello">Meo! Ghi chép mỗi ngày, tiền vào túi đầy</div><div class="scene"><div class="side">${ART.santa()}</div><div>${ART.sitCat('cam','happy','','Mèo cam ôm đồng xu','coin',{bow:'#ff7fa0'})}<div class="gifts">${ART.gift("","#ff8fb1","#e05f8a")}${ART.gift("","#7cc7ff","#3f8fd1")}</div></div><div class="side">${ART.reindeer()}</div></div>
   <p class="muted">Ghi thu chi, thu học phí kèm biên lai và mã QR, lập kế hoạch tiết kiệm, đầu tư. Dữ liệu lưu theo tài khoản Google, tự đồng bộ giữa laptop và điện thoại.</p>
   ${msg?`<div class="banner">${esc(msg)}</div>`:''}
   <button class="btn primary" id="loginBtn" style="width:100%;padding:12px">Đăng nhập bằng Google</button>
@@ -1015,12 +1067,73 @@ function lineChart(pts){
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dự phóng giá trị đầu tư theo năm"><g class="grid">${g}</g>${s}</svg>`;
 }
 
-/* ---------- Trang trí Noel ---------- */
+/* ---------- Trang trí mèo con ---------- */
 function snowHTML(){let h='';for(let i=0;i<30;i++){const l=(i*37)%100,d=9+(i*13)%10,dl=-((i*17)%14),dx=((i%5)-2)*15;if(i%3===0){const sz=10+(i*5)%9;h+=`<i class="f" style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d+4}s;animation-delay:${dl}s;--dx:${dx}px">${ART.flake()}</i>`;}else{const sz=3+(i*7)%5;h+=`<i style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${dl}s;--dx:${dx}px"></i>`;}}return `<div class="snow" aria-hidden="true">${h}</div>`;}
+/* ---------- Hũ tích lũy & cột mốc ---------- */
+const MS=[1e6,2e6,5e6,1e7,2e7,3e7,5e7,1e8,2e8,3e8,5e8,1e9,2e9,5e9,1e10];
+const msLabel=v=>v>=1e9?String(v/1e9).replace('.',',')+' tỷ':String(v/1e6)+' triệu';
+function accTotal(){let a=0;for(const t of S.tx){if(t.t==='in')a+=t.amt;else if((ALL[t.cat]||{}).g!=='save')a-=t.amt;}return a;}
+function checkMilestones(silent){
+ const acc=accTotal(),reached=MS.filter(v=>acc>=v);
+ if(!Array.isArray(S.meta.ms)){S.meta.ms=reached;if(loaded)touch('meta');return null;}
+ const nw=reached.filter(v=>!S.meta.ms.includes(v));
+ if(!nw.length)return null;
+ S.meta.ms=[...new Set(S.meta.ms.concat(nw))].sort((x,y)=>x-y);touch('meta');
+ return silent?null:Math.max(...nw);
+}
 function festHTML(){
- const now=new Date(),y=now.getFullYear(),today=new Date(y,now.getMonth(),now.getDate()),days=Math.round((new Date(y,11,25)-today)/864e5);
- const cd=now.getMonth()===11?(days>0?`Còn ${days} ngày nữa là Noel`:days===0?'Giáng sinh vui vẻ!':'Sắp sang năm mới rồi!'):'Chúc một mùa lễ hội ấm áp';
- return `<div class="card fest mb"><div class="bg">${ART.sky()}</div><div class="vil">${ART.village()}</div><div class="orns">${ART.ornament('#ff6b6b',26)}${ART.ornament('#ffd34d',46)}${ART.ornament('#5bb6ff',16)}${ART.ornament('#5fd38a',36)}${ART.ornament('#ff9ad5',22)}</div><div class="txt"><h2><span class="wr">${ART.wreath()}</span>Chào bạn, mùa Noel ấm áp!</h2><p>Mua quà cho người thương, nhưng nhớ giữ lại một phần để tiết kiệm nhé.</p><span class="countdown">${cd}</span></div><div class="chars">${ART.santa()}${ART.reindeer()}</div></div>`;
+ const acc=accTotal(),next=MS.find(v=>v>acc),prev=[...MS].reverse().find(v=>v<=acc)||0;
+ const pct=next?Math.max(0,Math.min(100,(acc-prev)/(next-prev)*100)):100;
+ const h=new Date().getHours(),greet=h<11?'Chào buổi sáng':h<18?'Chào buổi chiều':'Chào buổi tối';
+ const got=MS.filter(v=>acc>=v);
+ return `<div class="card fest mb"><div class="bg">${ART.sky()}</div><div class="vil">${ART.village()}</div><div class="orns">${ART.ornament('#ff8fb1',26)}${ART.ornament('#ffd34d',46)}${ART.ornament('#7cc7ff',16)}${ART.ornament('#9be3b4',36)}${ART.ornament('#c9a7ff',22)}</div>
+  <div class="txt"><h2><span class="wr">${ART.wreath()}</span>${greet}, meo!</h2><p>Hũ tích lũy của bạn <span class="small">(tổng thu trừ tổng chi, tiền gửi tiết kiệm và đầu tư vẫn tính là của bạn)</span></p>
+  <div class="jar"><b class="num">${acc<0?'−':''}${fmt(Math.abs(acc))}</b><span>${next?`còn ${short(next-acc)} nữa tới mốc <b>${msLabel(next)}</b>`:'Đã vượt mọi cột mốc, quá đỉnh!'}</span></div>
+  <div class="jbar" role="progressbar" aria-label="Tiến tới cột mốc tiếp theo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><div style="width:${pct}%"></div><span class="jcat" style="left:${pct}%">${ART.logo()}</span></div>
+  ${got.length?`<div class="badges" aria-label="Cột mốc đã đạt">${got.slice(-4).map(v=>`<span>🏅 ${msLabel(v)}</span>`).join('')}</div>`:''}</div>
+  <div class="chars">${ART.santa()}${ART.reindeer()}</div></div>`;
+}
+
+/* ---------- Hoạt ảnh ăn mừng ---------- */
+const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let fxQueue=[],fxOn=false;
+function celebrate(kind,data){fxQueue.push([kind,data]);if(!fxOn)nextFx();}
+function nextFx(){
+ const it=fxQueue.shift();if(!it){fxOn=false;return;}fxOn=true;
+ const [kind,d]=it,rm=reduceMotion();let rain='',card='';
+ if(kind==='salary'){
+  for(let i=0;i<26;i++){const l=(i*37+11)%100,dur=2.2+((i*7)%10)/6,del=((i*13)%20)/12,sz=26+(i*5)%22,rot=((i*47)%60)-30;
+   rain+=i%5===4?`<i style="left:${l}%;width:${sz*.8}px;animation-duration:${dur}s;animation-delay:${del}s;--r:${rot}deg">${ART.paw('','#ff9fb5')}</i>`:`<i style="left:${l}%;width:${sz}px;animation-duration:${dur}s;animation-delay:${del}s;--r:${rot}deg">${ART.coin()}</i>`;}
+  const al=S.meta.settings.alloc||{save:20},sv=Math.round(d.amt*(al.save||20)/100/1000)*1000;
+  card=`<div class="fxcat bounce">${ART.sitCat('cam','joy','','Mèo cam vui mừng ôm đồng xu','coin',{bow:'#ff7fa0'})}</div>
+   <h2>${d.cat==='thuong'?'Có thưởng rồi!':'Lương về rồi!'}</h2><div class="fxamt num" data-to="${d.amt}">+0 ₫</div>
+   <p>Meo meo! Tháng này nhớ để dành ít nhất <b>${fmt(sv)}</b> (${al.save||20}%) vào hũ nhé.</p>`;
+ }else{
+  const cols=['#ff8fb1','#ffd34d','#7cc7ff','#9be3b4','#c9a7ff','#ffb35c'];
+  for(let i=0;i<46;i++){const l=(i*29+7)%100,dur=2.4+((i*7)%10)/5,del=((i*11)%24)/10,w=8+(i%3)*3,c=cols[i%cols.length],rot=((i*53)%180);
+   rain+=i%9===0?`<i style="left:${l}%;width:26px;animation-duration:${dur}s;animation-delay:${del}s;--r:${rot}deg">${ART.paw('',c)}</i>`:`<i class="cf" style="left:${l}%;width:${w}px;height:${w*1.6}px;background:${c};animation-duration:${dur}s;animation-delay:${del}s;--r:${rot}deg"></i>`;}
+  const next=MS.find(v=>v>d.v);
+  card=`<div class="rays" aria-hidden="true"></div><div class="fxcat pop">${ART.sitCat('xiem','joy','','Mèo đội vương miện ôm cúp','trophy',{crown:1})}</div>
+   <div class="medal"><span>${msLabel(d.v)}</span></div>
+   <h2>Cột mốc ${msLabel(d.v)}!</h2>
+   <p>Hũ tích lũy của bạn đã đạt <b class="num">${fmt(accTotal())}</b>. Giỏi quá, thưởng cho mình một cái vuốt mèo nào!</p>
+   ${next?`<p class="small muted">Mốc tiếp theo: ${msLabel(next)}</p>`:''}`;
+ }
+ const el=document.createElement('div');el.className='fx '+kind+(rm?' still':'');el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',kind==='salary'?'Lương về':'Đạt cột mốc tích lũy');
+ el.innerHTML=`<div class="rain" aria-hidden="true">${rm?'':rain}</div><div class="fxcard">${card}<button class="btn primary" data-fx="close">${kind==='salary'?'Meo, tuyệt quá!':'Meo, tuyệt vời!'}</button></div>`;
+ document.body.appendChild(el);
+ const close=()=>{if(!el.isConnected)return;el.classList.add('out');setTimeout(()=>{el.remove();nextFx();},rm?0:260);};
+ el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-fx="close"]'))close();});
+ el.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+ setTimeout(()=>{const b=el.querySelector('[data-fx="close"]');if(b)b.focus({preventScroll:true});},60);
+ const amt=el.querySelector('.fxamt');
+ if(amt){const to=+amt.dataset.to;if(rm)amt.textContent='+'+fmt(to);else{const t0=performance.now(),D=1400;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);amt.textContent='+'+fmt(Math.round(to*e/1000)*1000>to?to:Math.round(to*e));if(k<1&&amt.isConnected)requestAnimationFrame(step);else amt.textContent='+'+fmt(to);};requestAnimationFrame(step);}}
+ if(kind==='salary')el._t=setTimeout(close,9000);
+}
+function afterSave(o,isNew){
+ const m=checkMilestones(false);
+ if(isNew&&o.t==='in'&&(o.cat==='luong'||o.cat==='thuong'))celebrate('salary',o);
+ if(m)celebrate('milestone',{v:m});
 }
 
 /* ---------- Tổng quan ---------- */
@@ -1499,7 +1612,7 @@ function vSettings(){
 const NAV=[['home','Tổng quan','home'],['tx','Thu chi','list'],['stats','Thống kê','pie'],['fees','Học phí','users'],['plan','Đầu tư','trend'],['settings','Cài đặt','gear']];
 const TITLES={home:['Tổng quan','Thu nhập, chi tiêu và phần còn lại để đầu tư'],tx:['Thu chi','Mọi khoản thu và chi của bạn'],stats:['Thống kê','Tiền đi đâu trong tháng, chia theo từng thư mục'],fees:['Học phí','Theo dõi học sinh đóng tiền và xuất biên lai'],plan:['Kế hoạch đầu tư','Từ số tiền còn lại đến mục tiêu dài hạn'],settings:['Cài đặt','Thông tin biên lai, tỷ lệ chia tiền, sao lưu']};
 function shell(){
- $('#app').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><span class="logo">${ART.tree()}</span><span>Sổ chi tiêu<small>cá nhân · mùa Noel</small></span></div><nav class="nav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav><button class="btn primary capr" data-act="cap">${I.cam}Chụp nhanh</button><div class="grow"></div><div class="rail-deco">${ART.snowman()}${ART.ginger()}${ART.stocking()}</div>${isStandalone()?'':'<button class="btn sm" data-act="install" style="margin:0 8px">Cài app lên điện thoại</button>'}<div class="who">${esc(user&&user.email||'')}</div><div class="sync syncbox" id="syncbox">${syncHTML()}</div></aside><main id="main"></main></div>${snowHTML()}<div class="ground" aria-hidden="true">${ART.village()}</div>
+ $('#app').innerHTML=`<div class="app"><aside class="rail"><div class="brand"><span class="logo">${ART.logo()}</span><span>Sổ chi tiêu<small>cá nhân · mèo con</small></span></div><nav class="nav" aria-label="Chính">${NAV.map(n=>`<button data-act="nav" data-v="${n[0]}">${I[n[2]]}${n[1]}</button>`).join('')}</nav><button class="btn primary capr" data-act="cap">${I.cam}Chụp nhanh</button><div class="grow"></div><div class="rail-deco">${ART.snowman()}${ART.sleepCat('xam','sl')}${ART.ginger()}</div>${isStandalone()?'':'<button class="btn sm" data-act="install" style="margin:0 8px">Cài app lên điện thoại</button>'}<div class="who">${esc(user&&user.email||'')}</div><div class="sync syncbox" id="syncbox">${syncHTML()}</div></aside><main id="main"></main></div>${snowHTML()}<div class="ground" aria-hidden="true">${ART.village()}</div>
  <nav class="bottomnav" aria-label="Chính"><button data-act="nav" data-v="home">${I.home}Tổng quan</button><button data-act="nav" data-v="tx">${I.list}Thu chi</button><button class="camb" data-act="cap" aria-label="Chụp nhanh"><span>${I.cam}</span>Chụp</button><button data-act="nav" data-v="stats">${I.pie}Thống kê</button><button data-act="more" data-more>${I.more}Thêm</button></nav>
  <button class="fab" data-act="add-tx" aria-label="Ghi thu chi">${I.plus}</button><div id="tip" role="tooltip"></div><div id="modalRoot"></div>`;
 }
@@ -1572,7 +1685,7 @@ function loadDemo(){
  const isD=t=>/^d[0-9a-z]{3}$/.test(t.id),own=S.tx.filter(t=>!isD(t)),om=S.meta;
  m.students=(om.students||[]).filter(x=>!/^s\d$/.test(x.id)).concat(m.students);m.goals=(om.goals||[]).filter(x=>!/^g[12]$/.test(x.id)).concat(m.goals);
  if(om.settings&&om.settings.name&&!om.demo)m.settings={...om.settings,nextNo:Math.max(om.settings.nextNo||1,m.settings.nextNo)};
- S={meta:m,tx:own.concat(tx)};touchAll();view='home';M=cm;render();toast(own.length?'Đã thêm dữ liệu mẫu, các khoản của thầy vẫn giữ nguyên':'Đã nạp dữ liệu mẫu');
+ S={meta:m,tx:own.concat(tx)};delete S.meta.ms;checkMilestones(true);touchAll();view='home';M=cm;render();toast(own.length?'Đã thêm dữ liệu mẫu, các khoản của thầy vẫn giữ nguyên':'Đã nạp dữ liệu mẫu');
 }
 
 /* ---------- Sự kiện ---------- */
@@ -1625,8 +1738,8 @@ document.addEventListener('click',e=>{
  if(a==='clear-demo'){confirmBox('Xóa dữ liệu mẫu? Các khoản và học sinh do thầy tự thêm vẫn được giữ.','Xóa dữ liệu mẫu',()=>{
    const isD=t=>/^d[0-9a-z]{3}$/.test(t.id);const keepTx=S.tx.filter(t=>!isD(t));S.tx.filter(isD).forEach(t=>{delete PH[t.id];});
    const m=defMeta(),old=S.meta;m.students=(old.students||[]).filter(x=>!/^s\d$/.test(x.id));m.goals=(old.goals||[]).filter(x=>!/^g[12]$/.test(x.id));
-   S={meta:m,tx:keepTx};touchAll();dbKeys.forEach(k=>dirty.add(k));render();toast('Đã xóa dữ liệu mẫu');});return;}
- if(a==='reset'){confirmBox('Xóa toàn bộ giao dịch, học sinh, mục tiêu và cài đặt? Không thể hoàn tác.','Xóa tất cả',()=>{S.tx.forEach(delPhoto);const keep=new Set([...dbKeys]);S={meta:defMeta(),tx:[]};touchAll();keep.forEach(k=>dirty.add(k));render();toast('Đã xóa dữ liệu');});return;}
+   S={meta:m,tx:keepTx};checkMilestones(true);touchAll();dbKeys.forEach(k=>dirty.add(k));render();toast('Đã xóa dữ liệu mẫu');});return;}
+ if(a==='reset'){confirmBox('Xóa toàn bộ giao dịch, học sinh, mục tiêu và cài đặt? Không thể hoàn tác.','Xóa tất cả',()=>{S.tx.forEach(delPhoto);const keep=new Set([...dbKeys]);S={meta:defMeta(),tx:[]};checkMilestones(true);touchAll();keep.forEach(k=>dirty.add(k));render();toast('Đã xóa dữ liệu');});return;}
  if(a==='exp-csv'){const rows=[['Ngày','Loại','Danh mục','Số tiền','Ghi chú','Học sinh','Số biên lai']];S.tx.slice().sort((x,y)=>x.d.localeCompare(y.d)).forEach(t=>rows.push([t.d,t.t==='in'?'Thu':'Chi',catName(t.cat),t.amt,t.note||'',(S.meta.students.find(s=>s.id===t.sid)||{}).name||'',t.inv?t.inv.no:'']));saveFile('thu-chi-'+todayISO()+'.csv','﻿'+rows.map(r=>r.map(csvEsc).join(',')).join('\r\n'));return;}
  if(a==='exp-json'){saveFile('sao-luu-thu-chi-'+todayISO()+'.json',JSON.stringify({app:'thuchi-gv',exported:todayISO(),meta:S.meta,tx:S.tx}));return;}
 });
@@ -1637,13 +1750,13 @@ document.addEventListener('submit',e=>{
   const amt=parseMoney(g('amt'));if(amt<=0){toast('Hãy nhập số tiền lớn hơn 0');return;}
   const id=f.dataset.id,old=id?S.tx.find(x=>x.id===id):null,o={id:id||newId(),d:g('d'),t:g('type'),amt,cat:g('cat'),note:String(g('note')||'').trim()};
   if(old){touch(txKey(old.d));if(old.ph&&fd.has('rmph')){delPhoto(old);delete old.ph;}Object.assign(old,o);}else S.tx.push(o);
-  touch(txKey(o.d));closeModal();render();toast('Đã lưu');return;}
+  touch(txKey(o.d));closeModal();render();toast('Đã lưu');afterSave(o,!old);return;}
  if(f.id==='capForm'){
   const amt=parseMoney(g('amt'));if(amt<=0){toast('Hãy nhập số tiền lớn hơn 0');f.elements.amt.focus();return;}
   const o={id:CAP.fixedId||newId(),d:g('d')||todayISO(),t:CAP.type,amt,cat:CAP.cat,note:String(g('note')||'').trim()};
   if(CAP.fixedId)ORPH=ORPH.filter(x=>x.id!==CAP.fixedId);
   if(CAP.photo){o.ph=true;savePhoto(o.id,CAP.photo);}
-  S.tx.push(o);touch(txKey(o.d));stopCam();CAP=null;closeModal();render();toast(o.ph?'Đã lưu khoảnh khắc':'Đã lưu');return;}
+  S.tx.push(o);touch(txKey(o.d));stopCam();CAP=null;closeModal();render();toast(o.ph?'Đã lưu khoảnh khắc':'Đã lưu');afterSave(o,true);return;}
  if(f.id==='stuForm'){
   const id=f.dataset.id,o={name:String(g('name')).trim(),cls:String(g('cls')||'').trim(),parent:String(g('parent')||'').trim(),phone:String(g('phone')||'').trim(),feeType:g('feeType'),fee:parseMoney(g('fee')),sessions:+g('sessions')||0,note:String(g('note')||'').trim(),active:fd.has('active')};
   if(id){Object.assign(S.meta.students.find(x=>x.id===id),o);}else S.meta.students.push({id:newId(),...o});

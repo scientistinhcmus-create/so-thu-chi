@@ -1,7 +1,7 @@
 {
   "name": "Sổ chi tiêu cá nhân",
   "short_name": "Chi tiêu",
-  "description": "Sổ chi tiêu cá nhân mùa Noel: thu chi, học phí kèm biên lai và mã QR, kế hoạch tiết kiệm, đầu tư",
+  "description": "Sổ chi tiêu cá nhân chủ đề mèo con: chụp nhanh thu chi, thống kê, học phí kèm biên lai và mã QR, kế hoạch tiết kiệm, đầu tư",
   "lang": "vi",
   "id": "./",
   "start_url": "./?app=1",
@@ -9,7 +9,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fbf4ea",
-  "theme_color": "#d6463e",
+  "theme_color": "#d9507a",
   "icons": [
     {
       "src": "icon.svg",
@@ -34,6 +34,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
